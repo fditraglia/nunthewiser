@@ -11,7 +11,7 @@ Write all text, word lists and art from scratch. Copy nothing from any published
 3. Everyone discusses who the impostor is. Lying is allowed.
 4. **The accusation:** on a count of three, everyone points at a suspect. Most votes is accused. If tied, everyone votes again, choosing between the tied players. Nobody may vote for themselves. If still tied, the impostor escapes.
 5. The accused says truthfully whether they are the impostor. If they are not, the impostor has escaped. A caught impostor gets one guess at the word, aloud.
-6. Everyone taps through to the reveal, which shows the impostor, their cover story and the word.
+6. Everyone taps through to the reveal, which shows who the impostor was and the word.
 
 **Scoring:** an impostor who escapes gets 2 points. One who is caught but guesses the word gets 1. If the impostor is caught and guesses wrong, every other sister gets 1. After the chosen number of rounds, the highest total wins, and ties are shared.
 
@@ -32,7 +32,7 @@ Each screen gives one instruction and has one main button. During a round, show 
    2. **The words:** the theme and its 16 words on a white card, then "Sister Cara starts. Go around twice." A small copy of the player's card can be turned over again. "We've voted" continues.
    3. **"Did you catch the impostor?"** "Yes" or "No".
    4. **"Impostor, what's the word?",** only if caught: the 16 words again and "Reveal the word".
-   5. **The reveal:** "Sister Dan was really a jewel thief. The word was rain." If the impostor was caught, "Was the guess right?" with "Yes" and "No", which lead to the next round. Otherwise "Next round".
+   5. **The reveal:** "Sister Dan was the impostor! The word was rain." If the impostor was caught, "Was the guess right?" with "Yes" and "No", which lead to the next round. Otherwise "Next round".
 6. **Final scores:** the winner and every player's total. Only the phone that set up the game shows "New game", which starts again with the same names, number of rounds and themes filled in. The other phones say "To play again, scan the new code from the person who set up this game."
 
 "Back" undoes one tap at a time, including into the previous round, so a wrong answer is easy to correct.
@@ -45,22 +45,21 @@ Each screen gives one instruction and has one main button. During a round, show 
 - Both roles look identical apart from the words: same layout, size, color and art. No sound or vibration.
 - Show both messages as a small line above a large one, on a card that is always the same size: "The word is" above "rain", and "You are the" above "impostor". Long entries must fit without changing the card.
 - Never highlight the secret word in the list. The order in which the 16 words are displayed must give no clue to the order in which they are used as secret words.
-- Show the cover story only at the reveal. Do not hint at it on the impostor's phone.
 
 ## How it is built
 
 - A static page in plain HTML, CSS and JavaScript, hosted on GitHub Pages at the custom domain nunthewiser.app. No server, accounts, tracking or third-party requests. Works offline once loaded, including after a refresh, using a service worker (a script that stores the page on the phone). The QR code generator and the typeface are bundled with the app.
 - Phones never communicate. The join link carries a random game number, the player names, the number of rounds and the chosen themes, all after the `#`, so none of it is sent to the web host. Show names as plain text only, never as HTML.
 - Every release of the code and content together gets a version number and stays online at its own address. A join link points to the version that created it, so an update never affects a game in progress.
-- From the link and the round number, every phone calculates the same list, word, impostor, starting sister and cover story, using a seeded random generator with integer-only math.
+- From the link and the round number, every phone calculates the same list, word, impostor and starting sister, using a seeded random generator with integer-only math.
 - Every player is equally likely to be the impostor and to start, independently, every round. The impostor may start.
-- Shuffle the chosen themes and take one per round, then go around again. Each time a theme comes back, use the next word from its own shuffled order, so no word repeats within a game. Cover stories do not repeat within a game either. The limit of 16 rounds guarantees both, even with a single theme.
+- Shuffle the chosen themes and take one per round, then go around again. Each time a theme comes back, use the next word from its own shuffled order, so no word repeats within a game. The limit of 16 rounds guarantees this, even with a single theme.
 - Each phone calculates the scores from the impostor in each round, which it already knows, and the outcomes tapped on it. Changing an outcome recalculates every total.
 - Remember the game, whether this phone set it up, the chosen player, the round, the step within it and the tapped outcomes after a refresh. A phone moves forward only when its owner taps through a round, so none can be missed. A phone that is behind catches up the same way, and one that is ahead uses "Back".
 
 ## Content
 
-Keep themes and cover stories in JSON files that anyone can edit.
+Keep the themes in a JSON file that anyone can edit.
 
 **Themes:** use these 20 lists of 16. For any new theme, every entry should suggest at least six different clues, and a good clue should fit at least three other entries. Stories, people and places work best. Two or three less familiar entries per list are welcome, because bluffing is fun for honest nuns too.
 
@@ -85,35 +84,12 @@ Keep themes and cover stories in JSON files that anyone can edit.
 - **Weather:** rain, snow, hail, fog, wind, thunder, lightning, frost, sunshine, clouds, rainbow, tornado, humidity, hurricane, heatwave, drought
 - **At the convent:** bell, candle, choir, garden, habit, library, chapel, veil, organ, gate, bench, window, bread, staircase, tower, sandals
 
-**Cover stories:** "Sister Dan was really..."
-
-1. a jewel thief
-2. a runaway bride
-3. a lost plumber
-4. a man who came in to use the bathroom
-5. three raccoons in a habit
-6. an escaped penguin
-7. a spy from the convent next door
-8. a tax inspector
-9. a retired pirate
-10. a mime who couldn't explain
-11. a pizza driver with the wrong address
-12. two children, one on the other's shoulders
-13. a magician's missing assistant
-14. a food critic, here for the soup
-15. a real estate agent measuring the chapel
-16. a time traveler, off by 400 years
-17. a goalkeeper hiding from the fans
-18. a ghost hunter
-19. a substitute teacher
-20. someone who thought this was a costume party
-
 ## Look and tone
 
 - It should look like a real board game: a black table, white cards, and red stained-glass card backs with a nun and the name of the game. Black, white and one red only. Simple, original SVG shapes.
 - Headings and cards use Grenze Gotisch, a readable blackletter typeface under an open license. Everything else uses the phone's own typeface.
 - Title: four nuns in stained-glass windows, one with a mustache and muddy sneakers. Icon: one nun's face with a sideways glance.
-- Disguise jokes appear only on the title and reveal screens.
+- Disguise jokes appear only in the artwork.
 - The joke is always the bad disguise, never faith or prayer.
 - Instructions stay in plain language and start with the point of the game: you are all nuns, except for one impostor. Call the players who know the word "nuns". "How to play" gives the goal, setup, each round, a short example and the points, in that order. The theme lives in names and buttons.
 - Readable in a dim room and on small phones, with WCAG AA contrast.
@@ -135,4 +111,4 @@ A player can cheat by picking another name. The app cannot spot two players who 
 
 ## Licenses
 
-Code: MIT. Rules, themes, cover stories and art: CC BY-SA 4.0.
+Code: MIT. Rules, themes and art: CC BY-SA 4.0.

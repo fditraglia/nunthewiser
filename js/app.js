@@ -411,7 +411,7 @@ function revealScreen() {
   show("",
     bar(),
     h("section", { className: "paper" },
-      h("h1", {}, `${sister(r.impostor)} was really ${r.story}.`),
+      h("h1", {}, `${sister(r.impostor)} was the impostor!`),
       h("p", {}, "The word was ", h("strong", {}, r.word), ".")),
     mine.caught
       ? h("div", { className: "stack" },
@@ -483,12 +483,9 @@ addEventListener("pagehide", () => hideSecret());
 addEventListener("blur", () => hideSecret());
 
 try {
-  const [themes, stories] = await Promise.all(["themes", "stories"].map(async (name) => {
-    const reply = await fetch(`content/${name}.json`);
-    if (!reply.ok) throw new Error(name);
-    return reply.json();
-  }));
-  content = { themes, stories };
+  const reply = await fetch("content/themes.json");
+  if (!reply.ok) throw new Error(`themes.json: ${reply.status}`);
+  content = { themes: await reply.json() };
   addEventListener("hashchange", open);
   open();
 } catch (error) {

@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import * as core from "../js/core.js";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../content/${f}.json`, import.meta.url)));
-const content = { themes: read("themes"), stories: read("stories") };
+const content = { themes: read("themes") };
 const NAMES = ["Ana", "Ben", "Cara", "Dan", "Eve", "Finn", "Gita", "Hugo"];
 const ALL = content.themes.map((_, i) => i);
 const game = (i, players = 5, rounds = 16, themes = ALL) =>
@@ -19,7 +19,7 @@ const chi2 = (counts) => {
 // Upper 0.1% points of chi-square, by degrees of freedom.
 const CRIT = { 2: 13.82, 3: 16.27, 4: 18.47, 5: 20.52, 6: 22.46, 7: 24.32, 15: 37.70, 63: 103.44 };
 
-test("content: 16 different words per theme, no word in two themes, enough stories", () => {
+test("content: 16 different words per theme, no word in two themes", () => {
   const all = [];
   for (const t of content.themes) {
     assert.equal(t.words.length, 16, t.name);
@@ -27,7 +27,6 @@ test("content: 16 different words per theme, no word in two themes, enough stori
   }
   assert.equal(new Set(all).size, all.length);
   assert.equal(new Set(content.themes.map((t) => t.id)).size, content.themes.length);
-  assert.ok(new Set(content.stories).size >= core.LIMITS.maxRounds);
 });
 
 test("phones that open the same link agree on every round", () => {
@@ -43,7 +42,7 @@ test("phones that open the same link agree on every round", () => {
   }
 });
 
-test("each round is valid, and words and stories never repeat within a game", () => {
+test("each round is valid, and words never repeat within a game", () => {
   for (let i = 0; i < 1000; i++) {
     const themes = i % 4 === 0 ? [i % 20] : ALL.filter((t) => (t + i) % (1 + (i % 6)) === 0);
     const g = game(i, 3 + (i % 6), 16, themes);
@@ -56,7 +55,6 @@ test("each round is valid, and words and stories never repeat within a game", ()
       assert.ok(Number.isInteger(r.starter) && r.starter >= 0 && r.starter < g.names.length);
     }
     assert.equal(new Set(rounds.map((r) => r.word)).size, 16);
-    assert.equal(new Set(rounds.map((r) => r.story)).size, 16);
   }
 });
 
@@ -138,7 +136,7 @@ test("fixed games give the recorded results", () => {
   const recorded = JSON.parse(readFileSync(new URL("recorded.json", import.meta.url)));
   for (const { link, rounds } of recorded) {
     const g = core.decodeGame(link, content.themes.length);
-    const now = play(g).map((r) => [r.theme, r.word, g.names[r.impostor], g.names[r.starter], r.story]);
+    const now = play(g).map((r) => [r.theme, r.word, g.names[r.impostor], g.names[r.starter]]);
     assert.deepEqual(now, rounds);
   }
 });

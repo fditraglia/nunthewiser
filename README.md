@@ -24,15 +24,15 @@ The tests need Node.js 22 or later:
 npm test
 ```
 
-One test compares fixed games with the results in `tests/recorded.json`. After deliberately changing the word lists, the cover stories or the calculations, update that file with `node tests/record.js`.
+One test compares fixed games with the results in `tests/recorded.json`. After deliberately changing the word lists or the calculations, update that file with `node tests/record.js`.
 
 ## Changing the words
 
-The themes are in `content/themes.json` and the cover stories are in `content/stories.json`. Each theme needs 16 different words, and no word may appear in two themes. The advice on choosing words is in the Content section of [SPEC.md](SPEC.md).
+The themes are in `content/themes.json`. Each theme needs 16 different words, and no word may appear in two themes. The advice on choosing words is in the Content section of [SPEC.md](SPEC.md).
 
 ## Licenses
 
 - Code: MIT. See [LICENSE](LICENSE).
-- Rules, themes, cover stories and art: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Rules, themes and art: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - The typeface in `fonts/` is Grenze Gotisch, copyright 2020 The Grenze Gotisch Project Authors, used under the SIL Open Font License 1.1. See `fonts/LICENSE-Grenze-Gotisch.txt`.
 - `vendor/qrcode.mjs` is QR Code Generator for JavaScript, copyright 2009 Kazuhiko Arase, used under the MIT license.

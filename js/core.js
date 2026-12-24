@@ -73,7 +73,6 @@ export function roundInfo(game, content, round) {
     word: shuffle(stream(seed, `words:${theme.id}`), theme.words)[visit],
     impostor: below(stream(seed, `impostor:${round}`), names.length),
     starter: below(stream(seed, `starter:${round}`), names.length),
-    story: shuffle(stream(seed, "stories"), content.stories)[round - 1],
   };
 }
 

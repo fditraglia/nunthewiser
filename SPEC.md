@@ -115,7 +115,7 @@ Keep themes and cover stories in JSON files that anyone can edit.
 - Title: four nuns in stained-glass windows, one with a mustache and muddy sneakers. Icon: one nun's face with a sideways glance.
 - Disguise jokes appear only on the title and reveal screens.
 - The joke is always the bad disguise, never faith or prayer.
-- Instructions stay in plain language and start with the point of the game: you are all nuns, except for one impostor. Call the players who know the word "nuns". The theme lives in names and buttons.
+- Instructions stay in plain language and start with the point of the game: you are all nuns, except for one impostor. Call the players who know the word "nuns". "How to play" gives the goal, setup, each round, a short example and the points, in that order. The theme lives in names and buttons.
 - Readable in a dim room and on small phones, with WCAG AA contrast.
 - Put "None the Wiser" in the page description, so people who only hear the name can find it.
 

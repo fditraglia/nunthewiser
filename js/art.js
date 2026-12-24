@@ -1,18 +1,66 @@
-// Placeholder artwork for the title screen.
-export function nuns() {
-  const plain = `
-    <path d="M6 118V46a24 28 0 0 1 48 0v72z" fill="#000" stroke="#fff" stroke-width="3"/>
-    <path d="M14 66V46a16 19 0 0 1 32 0v20a16 10 0 0 1-32 0z" fill="#fff"/>
-    <path d="M19 46a11 12 0 0 1 22 0v5a11 12 0 0 1-22 0z" fill="#fff" stroke="#000" stroke-width="2"/>
-    <circle cx="26" cy="47" r="1.9"/><circle cx="34" cy="47" r="1.9"/>`;
-  const smile = `<path d="M27 55q3 2.5 6 0" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round"/>`;
-  const disguise = `
-    <path d="M30 53c-3-3-8-1-10 3 4 1 8 0 10-2 2 2 6 3 10 2-2-4-7-6-10-3z"/>
-    <path d="M9 126v-9h9l8 5v4zM51 126v-9h-9l-8 5v4z" fill="#fff" stroke="#000" stroke-width="1"/>
-    <path d="M9 126h17v3H9zM34 126h17v3H34z" fill="#c8102e"/>
-    <circle cx="14" cy="121" r="1.6"/><circle cx="20" cy="123" r="1.2"/><circle cx="45" cy="121" r="1.6"/><circle cx="39" cy="123.500" r="1.1"/>`;
-  const one = (i) => `<g transform="translate(${i * 62} 0)">${plain}${i === 3 ? disguise : smile}</g>`;
+// Original artwork, drawn as SVG in black, white and one red.
+
+const nun = ({ glance = 0, disguise = false } = {}) => `
+  <path d="M8 112V46a32 38 0 0 1 64 0v66z" fill="#000"/>
+  <path d="M17 78V48a23 28 0 0 1 46 0v30a23 15 0 0 1-46 0z" fill="#fff"/>
+  <path d="M24 46a16 17 0 0 1 32 0v9a16 17 0 0 1-32 0z" fill="#fff" stroke="#000" stroke-width="2.5"/>
+  <ellipse cx="33.500" cy="50" rx="4.600" ry="3.800" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <ellipse cx="46.500" cy="50" rx="4.600" ry="3.800" fill="#fff" stroke="#000" stroke-width="1.6"/>
+  <circle cx="${33.5 + glance}" cy="50.500" r="2.200"/><circle cx="${46.5 + glance}" cy="50.500" r="2.200"/>
+  <path d="M29 43.500q4-2.500 8-.5M43 43q4-2 8 .5" fill="none" stroke="#000" stroke-width="1.800" stroke-linecap="round"/>
+  ${disguise
+    ? `<path d="M40 58c-4-3.500-11-1.500-13.500 4 5.500 1.500 11 .5 13.500-2 2.500 2.500 8 3.500 13.500 2-2.500-5.500-9.500-7.500-13.500-4z"/>
+       <path d="M36.500 66h7" stroke="#000" stroke-width="1.800" stroke-linecap="round"/>`
+    : `<path d="M36 63q4.500 3 8.500-1" fill="none" stroke="#000" stroke-width="1.800" stroke-linecap="round"/>`}`;
+
+const sneakers = `
+  <path d="M10 121v-10h12l13 6v4zM70 121v-10H58l-13 6v4z" fill="#fff" stroke="#000" stroke-width="1.500"/>
+  <path d="M10 121h25v4H10zM45 121h25v4H45z" fill="#000"/>
+  <circle cx="16" cy="116" r="2"/><circle cx="24" cy="118" r="1.500"/><circle cx="64" cy="115" r="2"/><circle cx="55" cy="118" r="1.400"/>`;
+
+function picture(markup) {
   const holder = document.createElement("div");
-  holder.innerHTML = `<svg class="nuns" viewBox="0 12 308 120" role="img" aria-label="A row of five nuns. One has a mustache and muddy sneakers.">${[0, 1, 2, 3, 4].map(one).join("")}</svg>`;
-  return holder.firstChild;
+  holder.innerHTML = markup;
+  return holder.firstElementChild;
+}
+
+// Four nuns in stained-glass windows. One is not like the others.
+export function windows() {
+  const one = (i) => `
+    <g transform="translate(${i * 88 + 4} 0)">
+      <path d="M0 126V48a40 44 0 0 1 80 0v78z" fill="#c8102e" stroke="#fff" stroke-width="3"/>
+      <path d="M40 4v20M4 34l16 10M76 34L60 44M0 74h10M80 74H70" stroke="#000" stroke-width="3"/>
+      <g transform="translate(0 14)">${nun(i === 2 ? { disguise: true } : { glance: i < 2 ? 1.8 : -1.8 })}</g>
+      ${i === 2 ? sneakers : ""}
+    </g>`;
+  return picture(`<svg class="windows" viewBox="0 0 352 128" role="img" aria-label="Four nuns in stained-glass windows. One has a mustache and muddy sneakers, and the others are looking at that one.">${[0, 1, 2, 3].map(one).join("")}</svg>`);
+}
+
+// The back of every card.
+export function cardBack() {
+  const rays = Array.from({ length: 16 }, (_, i) => {
+    const a = (i + 0.5) * Math.PI / 8;
+    return `M100 122L${(100 + 260 * Math.cos(a)).toFixed(1)} ${(122 + 260 * Math.sin(a)).toFixed(1)}`;
+  }).join("");
+  return picture(`<svg class="art" viewBox="0 0 200 280" aria-hidden="true">
+    <rect width="200" height="280" fill="#c8102e"/>
+    <path d="${rays}" stroke="#000" stroke-width="3"/>
+    <path d="M40 200V108a60 66 0 0 1 120 0v92z" fill="#fff" stroke="#000" stroke-width="5"/>
+    <g transform="translate(46 47) scale(1.35)">${nun({ glance: 2 })}</g>
+    <rect x="0" y="198" width="200" height="82" fill="#000"/>
+    <text x="100" y="232" class="lettering" text-anchor="middle" font-size="34" fill="#fff">Nun the</text>
+    <text x="100" y="264" class="lettering" text-anchor="middle" font-size="34" fill="#fff">Wiser</text>
+  </svg>`);
+}
+
+// The same back, laid out for the small card.
+export function smallBack() {
+  return picture(`<svg class="art" viewBox="0 0 320 64" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="320" height="64" fill="#c8102e"/>
+    <path d="M56 32L-40-40M56 32L-40 104M56 32L20-60M56 32L20 124M56 32L92-60M56 32L92 124M56 32H-40" stroke="#000" stroke-width="3"/>
+    <path d="M28 70V32a28 29 0 0 1 56 0v38z" fill="#fff" stroke="#000" stroke-width="3"/>
+    <g transform="translate(30 2) scale(.65)">${nun({ glance: 2 })}</g>
+    <rect x="104" width="216" height="64" fill="#000"/>
+    <text x="206" y="42" class="lettering" text-anchor="middle" font-size="31" fill="#fff">Nun the Wiser</text>
+  </svg>`);
 }

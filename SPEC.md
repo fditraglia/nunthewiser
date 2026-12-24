@@ -6,49 +6,57 @@ Write all text, word lists and art from scratch. Copy nothing from any published
 
 ## How a round works
 
-1. Every phone shows the same 16 words. Each sister also sees "The word is rain". The impostor sees "You are the impostor, nun the wiser".
-2. The app names a sister to start. That player reads the round number and theme aloud, such as "Round 4, Weather", so that anyone whose phone shows a different round notices. Going clockwise, each player says one word related to the secret word. Groups of 3 or 4 go around twice; larger groups go around once. Nobody may use a word from any entry on the list or repeat a clue. A player who does so gives another clue.
+1. Every player turns over a card on their own phone. Each sister's card says "The word is rain". The impostor's says "You are the impostor, nun the wiser". Every phone then shows the same 16 words, one of which is the secret word.
+2. The app names a sister to start. Going clockwise, each player says one word related to the secret word. Groups of 3 or 4 go around twice; larger groups go around once. Nobody may use a word from any entry on the list or repeat a clue. A player who does so gives another clue.
 3. Everyone discusses who the impostor is. Lying is allowed.
 4. **The accusation:** on a count of three, everyone points at a suspect. Most votes is accused. If tied, everyone votes again, choosing between the tied players. Nobody may vote for themselves. If still tied, the impostor escapes.
 5. The accused says truthfully whether they are the impostor. If they are not, the impostor has escaped. A caught impostor gets one guess at the word, aloud.
-6. Everyone taps **Confess** to see the impostor, the word and the impostor's cover story.
+6. Everyone taps through to the reveal, which shows the impostor, their cover story and the word.
 
 **Scoring:** an impostor who escapes gets 2 points. One who is caught but guesses the word gets 1. If the impostor is caught and guesses wrong, every other sister gets 1. After the chosen number of rounds, the highest total wins, and ties are shared.
 
-If a round goes wrong, for example because someone says the word aloud, nobody scores. It still counts toward the number of rounds.
+If a round goes wrong, for example because someone says the word aloud, everyone skips it and nobody scores. It still counts toward the number of rounds.
 
-The app keeps the score. After Confess, each player taps what happened on their own phone, and every phone calculates the same totals.
+The app keeps the score. Each player taps whether the impostor was caught, and if so whether the guess was right, on their own phone, and every phone calculates the same totals.
 
 ## Screens
 
-1. **Title:** "Open the convent" and "How to play".
-2. **Set up:** enter the player names, then choose the number of rounds (1 to 16), then the themes. Names can be first names or nicknames, up to 12 characters, and must all be different. Start with three empty boxes. "Add a player" adds another, up to eight, and any box can be removed while there are more than three. Every box must have a name before continuing, so the number of players is always the number of names. Every theme starts ticked, and the group unticks any it doesn't want. At least one must stay ticked.
-3. **Join the convent:** a QR code and a link to copy. The names, number of rounds and themes travel in the link, so nobody else has to enter them.
-4. **Which sister are you?** One button per player, such as "Sister Dan", and a "How to play" link.
-5. **Round:** "You are Sister Dan" at the top, which the player can tap to choose a different name if it is wrong, then theme name, round number ("Round 3 of 10"), who starts and how many times to go around ("Sister Cara starts. Go around twice."), with a reminder that the starting player reads the round number and theme aloud, the 16 words, the hidden secret line, Confess, and a "How to play" link. The secret line and Confess stay fixed at the bottom of the screen. Use one column of words where it fits and two on small phones.
-6. **Confession:** "Sister Dan was really a jewel thief. The word was rain." Below it, "What happened?" with four buttons: "The impostor escaped", "Caught, but guessed the word", "Caught, and guessed wrong" and "Round spoiled, no points". Tapping one updates the scores and moves to the next round, or to the final standings after the last round. There is no separate "Next round" button.
-7. **Scores:** every player's total, and a list of finished rounds showing the impostor, the word and the outcome tapped, such as "Round 3: Dan, rain, escaped". Tapping a past round lets the player change its outcome to any of the four, in case they tapped the wrong button. Can be opened from the round screen. "Go back a round" returns a phone that is too far ahead to the previous round and clears that round's outcome, to be tapped again. After the last round it shows the final standings, "Compare your scores. If they differ, check the rounds below." Only the phone that set up the game shows a "New game" button, which opens Set up with the same names, number of rounds and themes already filled in. The other phones say "To play again, scan the new code from the person who set up this game." At any time, "Leave this game" asks for confirmation, forgets the game on this phone and returns to the title screen.
+Each screen gives one instruction and has one main button. Do not add anything unimportant that looks important: rare options belong behind "Help!" or "More options".
 
-Confess asks for confirmation first, with a reminder that a caught impostor guesses before anyone taps it.
+1. **Title:** "Open the convent" and "How to play".
+2. **Who is playing?** Enter the player names. Names can be first names or nicknames, up to 12 characters, and must all be different. Start with three empty boxes. "Add a player" adds another, up to eight, and any box can be removed while there are more than three. Every box must have a name before continuing, so the number of players is always the number of names. Behind "More options" are the number of rounds (1 to 16, starting at 10) and the themes, which all start ticked. At least one must stay ticked. The main button is "Deal the cards".
+3. **Join the convent:** a QR code and a link to copy. The names, number of rounds and themes travel in the link, so nobody else has to enter them.
+4. **Which sister are you?** One button per player, such as "Sister Dan".
+5. **Each round,** with the round number, "Back" and "Help!" at the top:
+   1. **"Sister Dan, turn over your card":** a large card, face down. Once it has been turned over, "I know my secret" continues.
+   2. **The words:** the theme and its 16 words on a white card, who starts, how many times to go around, and a reminder to talk and then point. A small copy of the player's card can be turned over again. "We have voted" continues.
+   3. **"Did you catch the impostor?"** "Yes, caught" or "No, the impostor escaped", with the rule for ties.
+   4. **"One last guess",** only if caught: the 16 words again and "Reveal the word".
+   5. **The reveal:** "Sister Dan was really a jewel thief. The word was rain." If the impostor was caught, "Was the guess right?" with "Yes" and "No", which lead to the next round. Otherwise "Next round".
+6. **Final scores:** the winner and every player's total. Only the phone that set up the game shows "New game", which starts again with the same names, number of rounds and themes filled in. The other phones say "To play again, scan the new code from the person who set up this game."
+
+"Back" undoes one tap at a time, including into the previous round, so a wrong answer is easy to correct.
+
+**Help!** lists problems in the players' own words: "How do we play?", "What's the score?", "Someone gave the word away" (skips the round, after asking), "My phone is on the wrong round", "I'm not Sister Dan" and "Leave this game" (after asking). The scores include "Change a result", which lets the player correct any finished round.
 
 ## Keeping the secret
 
-- The secret line shows only while the player presses and holds a button. It appears above the button, so that a thumb does not cover it. Offer tap to show and tap to hide for people who cannot hold; shown this way, it hides itself after five seconds. It always hides when the player switches to another app, locks the phone or refreshes the page. Stop the phone from selecting text or opening a menu during the hold.
+- The secret is on a card. Tapping the card turns it over, and tapping again turns it back. It also turns itself back after five seconds, and whenever the player switches to another app, locks the phone or refreshes the page. There is no second way to do this and no setting for it.
 - Both roles look identical apart from the words: same layout, size, color and art. No sound or vibration.
-- Show both messages on two lines, in a box that is always the same size: "The word is" above "rain", and "You are the impostor," above "nun the wiser". Long entries must fit on the second line without changing the box.
+- Show both messages as a small line above a large one, on a card that is always the same size: "The word is" above "rain", and "You are the impostor," above "nun the wiser". Long entries must fit without changing the card.
 - Never highlight the secret word in the list. The order in which the 16 words are displayed must give no clue to the order in which they are used as secret words.
-- Show the cover story only after Confess. Do not hint at it on the impostor's phone.
+- Show the cover story only at the reveal. Do not hint at it on the impostor's phone.
 
 ## How it is built
 
-- A static page in plain HTML, CSS and JavaScript, hosted on GitHub Pages at the custom domain nunthewiser.app. No server, accounts, tracking or third-party requests. Works offline once loaded, including after a refresh, using a service worker (a script that stores the page on the phone). The QR code generator is bundled with the app.
+- A static page in plain HTML, CSS and JavaScript, hosted on GitHub Pages at the custom domain nunthewiser.app. No server, accounts, tracking or third-party requests. Works offline once loaded, including after a refresh, using a service worker (a script that stores the page on the phone). The QR code generator and the typeface are bundled with the app.
 - Phones never communicate. The join link carries a random game number, the player names, the number of rounds and the chosen themes, all after the `#`, so none of it is sent to the web host. Show names as plain text only, never as HTML.
 - Every release of the code and content together gets a version number and stays online at its own address. A join link points to the version that created it, so an update never affects a game in progress.
 - From the link and the round number, every phone calculates the same list, word, impostor, starting sister and cover story, using a seeded random generator with integer-only math.
 - Every player is equally likely to be the impostor and to start, independently, every round. The impostor may start.
 - Shuffle the chosen themes and take one per round, then go around again. Each time a theme comes back, use the next word from its own shuffled order, so no word repeats within a game. Cover stories do not repeat within a game either. The limit of 16 rounds guarantees both, even with a single theme.
 - Each phone calculates the scores from the impostor in each round, which it already knows, and the outcomes tapped on it. Changing an outcome recalculates every total.
-- Remember the game, whether this phone set it up, the chosen player, the round and the tapped outcomes after a refresh. A phone moves forward only when its owner taps Confess and an outcome, so no round can be skipped. A phone that is behind catches up the same way.
+- Remember the game, whether this phone set it up, the chosen player, the round, the step within it and the tapped outcomes after a refresh. A phone moves forward only when its owner taps through a round, so none can be missed. A phone that is behind catches up the same way, and one that is ahead uses "Back".
 
 ## Content
 
@@ -102,9 +110,10 @@ Keep themes and cover stories in JSON files that anyone can edit.
 
 ## Look and tone
 
-- Black and white with one accent color, like stained glass. Simple, original SVG shapes.
-- Title: a row of identical nuns, one with a mustache and muddy sneakers. Icon: one nun's face with a sideways glance.
-- Disguise jokes appear only on the title and confession screens.
+- It should look like a real board game: a black table, white cards, and red stained-glass card backs with a nun and the name of the game. Black, white and one red only. Simple, original SVG shapes.
+- Headings and cards use Grenze Gotisch, a readable blackletter typeface under an open license. Everything else uses the phone's own typeface.
+- Title: four nuns in stained-glass windows, one with a mustache and muddy sneakers. Icon: one nun's face with a sideways glance.
+- Disguise jokes appear only on the title and reveal screens.
 - The joke is always the bad disguise, never faith or prayer.
 - Instructions stay in plain language. The theme lives in names and buttons.
 - Readable in a dim room and on small phones, with WCAG AA contrast.

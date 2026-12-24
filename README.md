@@ -34,4 +34,5 @@ The themes are in `content/themes.json` and the cover stories are in `content/st
 
 - Code: MIT. See [LICENSE](LICENSE).
 - Rules, themes, cover stories and art: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The typeface in `fonts/` is Grenze Gotisch, copyright 2020 The Grenze Gotisch Project Authors, used under the SIL Open Font License 1.1. See `fonts/LICENSE-Grenze-Gotisch.txt`.
 - `vendor/qrcode.mjs` is QR Code Generator for JavaScript, copyright 2009 Kazuhiko Arase, used under the MIT license.

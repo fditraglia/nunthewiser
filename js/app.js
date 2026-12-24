@@ -1,23 +1,24 @@
 import * as core from "./core.js";
-import { nuns } from "./art.js";
+import { windows, cardBack, smallBack } from "./art.js";
 import qrcode from "../vendor/qrcode.mjs";
 
 const app = document.getElementById("app");
 const SAVE = "nunthewiser.game";
-const TAP = "nunthewiser.tap";
 const SECRET_SECONDS = 5;
 
-const SHORT = { escaped: "escaped", guessed: "guessed the word", wrong: "guessed wrong", spoiled: "spoiled" };
+const SHORT = { escaped: "escaped", guessed: "guessed the word", wrong: "guessed wrong", spoiled: "skipped" };
 const LONG = {
   escaped: "The impostor escaped",
   guessed: "Caught, but guessed the word",
   wrong: "Caught, and guessed wrong",
-  spoiled: "Round spoiled, no points",
+  spoiled: "Skipped, no points",
 };
+
+const STEPS = ["card", "play", "verdict", "guess", "reveal"];
 
 let content;
 let game = null;   // what the link says: the same on every phone
-let mine = null;   // this phone only: { organizer, player, outcomes, confessed }
+let mine = null;   // this phone only: { organizer, player, outcomes, step, caught }
 let hideSecret = () => {};
 let shownAt = 0;
 
@@ -79,7 +80,7 @@ const save = () => store.set(SAVE, JSON.stringify({ link: core.encodeGame(game),
 
 function begin(newGame, organizer) {
   game = newGame;
-  mine = { organizer, player: null, outcomes: [], confessed: false };
+  mine = { organizer, player: null, outcomes: [], step: "card", caught: false };
   history.replaceState(null, "", `#${core.encodeGame(game)}`);
   save();
 }
@@ -98,7 +99,7 @@ function restore() {
       !saved.outcomes.every((o) => core.OUTCOMES.includes(o)) ||
       !(saved.player === null || old.names[saved.player] !== undefined)) return false;
   game = old;
-  mine = { organizer: !!saved.organizer, player: saved.player, outcomes: saved.outcomes, confessed: !!saved.confessed };
+  mine = { organizer: !!saved.organizer, player: saved.player, outcomes: saved.outcomes, step: STEPS.includes(saved.step) ? saved.step : "card", caught: !!saved.caught };
   return true;
 }
 
@@ -117,20 +118,20 @@ function open() {
 function resume() {
   if (mine.player === null) return mine.organizer ? joinScreen() : whichScreen();
   if (finished()) return scoresScreen();
-  return mine.confessed ? confessionScreen() : roundScreen();
+  return { card: cardScreen, play: playScreen, verdict: verdictScreen, guess: guessScreen, reveal: revealScreen }[mine.step]();
 }
 
 // ---- Screens ----
 
 function title() {
-  show("",
-    h("div", { className: "title" },
-      nuns(),
-      h("h1", {}, "Nun the Wiser"),
-      h("p", {}, "A party game for 3 to 8 people in one room. Everyone knows the secret word except the impostor."),
-      h("div", { className: "stack" },
-        button("Open the convent", () => setUp(), "main"),
-        button("How to play", () => howTo(title)))));
+  show("title",
+    h("h1", {}, "Nun the Wiser"),
+    windows(),
+    h("p", {}, "Everyone in the convent knows the secret word, except one impostor in a borrowed habit."),
+    h("p", { className: "quiet" }, "For 3 to 8 people in one room, each with a phone."),
+    h("div", { className: "stack" },
+      button("Open the convent", () => setUp(), "main"),
+      button("How to play", () => howTo(title))));
 }
 
 function badLink() {
@@ -146,26 +147,15 @@ function badLink() {
 function howTo(back) {
   show("",
     h("h1", {}, "How to play"),
-    h("p", {}, "One of you is an impostor in a borrowed habit. Everyone else knows the secret word. Find the impostor without giving the word away."),
-    h("ol", {},
-      h("li", {}, "Look at your secret in private. It is either the secret word, which is one of the 16 on the list, or the news that you are the impostor."),
-      h("li", {}, "The starting player reads the round number and theme aloud. If your phone shows something different, fix that first."),
-      h("li", {}, "Going clockwise, each player says one word related to the secret word. Go around twice with 3 or 4 players, and once with 5 or more. The impostor has to bluff."),
-      h("li", {}, "You may not repeat a clue or use a word that appears in the list. If you do, give another clue."),
-      h("li", {}, "Discuss who the impostor is. Lying is allowed."),
-      h("li", {}, "On a count of three, everyone points at a suspect other than themselves. The player with the most votes is accused. If there is a tie, everyone votes again between the tied players. If it is still a tie, the impostor escapes."),
-      h("li", {}, "The accused says truthfully whether they are the impostor. If they are, they get one guess at the word, aloud. If they are not, the impostor has escaped."),
-      h("li", {}, "Everyone taps Confess, then taps what happened.")),
+    h("p", {}, "Everyone sees the same 16 words. One of them is the secret word, and everyone knows which, except the impostor."),
+    h("p", {}, "Take turns giving a one-word clue. Show that you know the secret word, but don’t make it obvious, because the impostor is listening. You can’t repeat a clue or use a word from the list."),
+    h("p", {}, "Then vote. The impostor wins by escaping, or by guessing the word when caught."),
     h("h2", {}, "Points"),
-    h("ul", {},
-      h("li", {}, "The impostor escapes: 2 for the impostor."),
-      h("li", {}, "The impostor is caught but guesses the word: 1 for the impostor."),
-      h("li", {}, "The impostor is caught and guesses wrong: 1 for everyone else.")),
-    h("h2", {}, "If something goes wrong"),
-    h("ul", {},
-      h("li", {}, "If someone says the word aloud by accident, tap Confess and then “Round spoiled, no points”."),
-      h("li", {}, "If your phone is behind, tap Confess and what happened until it catches up. If it is ahead, open Scores and tap “Go back a round”."),
-      h("li", {}, "If you tapped the wrong result, open Scores and tap that round to change it.")),
+    h("table", {}, h("tbody", {}, [
+      ["The impostor escapes", "2 for the impostor"],
+      ["Caught, but guesses the word", "1 for the impostor"],
+      ["Caught, and guesses wrong", "1 for everyone else"],
+    ].map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, b))))),
     button("Back", back, "main"));
 }
 
@@ -177,6 +167,7 @@ function setUp(from = null) {
   };
   const nameList = h("div", { className: "stack" });
   const add = button("Add a player", () => { draft.names.push(""); drawNames(draft.names.length - 1); });
+  const more = h("details", { open: false });
   const nameError = h("p", { className: "error", role: "alert" });
   const themeError = h("p", { className: "error", role: "alert" });
 
@@ -230,6 +221,7 @@ function setUp(from = null) {
       return;
     }
     if (draft.themes.size === 0) {
+      more.open = true;
       themeError.textContent = "Tick at least one theme.";
       themeError.scrollIntoView({ block: "center" });
       return;
@@ -243,16 +235,17 @@ function setUp(from = null) {
     joinScreen();
   }
 
-  show("",
-    h("h1", {}, "Set up"),
-    h("h2", {}, "Who is playing?"),
-    nameList, nameError, add,
-    h("div", { className: "row" }, h("label", { htmlFor: "rounds" }, h("h2", {}, "Number of rounds")), rounds),
+  more.append(
+    h("summary", {}, "More options"),
+    h("div", { className: "row" }, h("label", { htmlFor: "rounds" }, "Number of rounds"), rounds),
     h("div", { className: "row" }, h("h2", {}, "Themes"), all),
     h("div", { className: "themes" }, content.themes.map((t, i) => h("label", {}, boxes[i], t.name))),
-    themeError,
-    button("Show the code", done, "main"),
-    button("Back", () => (from ? resume() : title())));
+    themeError);
+  show("",
+    h("h1", {}, "Who is playing?"),
+    nameList, nameError, add, more,
+    button("Deal the cards", done, "main"),
+    button("Back", () => (from ? resume() : title()), "link"));
 }
 
 function joinScreen() {
@@ -277,7 +270,7 @@ function joinScreen() {
 
   show("",
     h("h1", {}, "Join the convent"),
-    h("p", {}, "Everyone else scans this code with their phone’s camera."),
+    h("p", {}, "Everyone else, scan this with your phone’s camera."),
     code, copy, address,
     button("Everyone has joined", whichScreen, "main"));
 }
@@ -287,97 +280,156 @@ function whichScreen() {
     h("h1", {}, "Which sister are you?"),
     h("div", { className: "stack" },
       game.names.map((_, i) => button(sister(i), () => { mine.player = i; save(); resume(); }))),
-    button("How to play", () => howTo(whichScreen), "link"),
     mine.organizer && button("Show the code again", joinScreen, "link"));
 }
 
-function roundScreen() {
-  const r = core.roundInfo(game, content, round());
-  const twice = core.timesAround(game.names.length) === 2;
-  show("round",
-    h("div", { className: "row top" },
-      button(`You are ${sister(mine.player)}`, whichScreen, "link"),
-      button("Scores", scoresScreen, "link")),
-    h("h1", {}, `Round ${r.round} of ${game.rounds}: ${r.theme}`),
-    h("div", {},
-      h("p", {}, h("strong", {}, `${sister(r.starter)} starts. Go around ${twice ? "twice" : "once"}.`)),
-      h("p", { className: "quiet" }, "Start by reading out the round and theme.")),
-    h("ul", { className: "words" }, r.words.map((w) => h("li", {}, w))),
-    h("div", {}, h("div", {}, button("How to play", () => howTo(roundScreen), "link")), h("div", {}, tapChoice())),
-    secretPanel(r));
+// ---- One round, step by step ----
+
+function go(step, caught = mine.caught) {
+  mine.step = step;
+  mine.caught = caught;
+  save();
+  resume();
 }
 
-function tapChoice() {
-  const tap = store.get(TAP) === "1";
-  return button(tap ? "Hold to see your secret instead" : "Can’t hold the button? Tap instead",
-    () => { store.set(TAP, tap ? "0" : "1"); roundScreen(); }, "link");
+function record(outcome) {
+  mine.outcomes.push(outcome);
+  go("card", false);
 }
 
-function secretPanel(r) {
-  const tap = store.get(TAP) === "1";
-  const top = h("p"), bottom = h("p");
-  const lines = r.impostor === mine.player
-    ? ["You are the impostor,", "nun the wiser"]
-    : ["The word is", r.word];
-  let timer, visible = false;
-  const hold = h("button", { type: "button", className: "hold" });
+// Undoes one tap. From the start of a round it returns to the end of the one before.
+function goBack() {
+  if (mine.step === "card") {
+    const last = mine.outcomes.pop();
+    return last === "spoiled" ? go("play") : go("reveal", last !== "escaped");
+  }
+  go({ play: "card", verdict: "play", guess: "verdict", reveal: mine.caught ? "guess" : "verdict" }[mine.step]);
+}
 
+const canGoBack = () => mine.step !== "card" || mine.outcomes.length > 0;
+
+const bar = () => h("div", { className: "bar" },
+  canGoBack() ? button("Back", goBack, "link") : h("span"),
+  h("span", {}, `Round ${round()} of ${game.rounds}`),
+  button("Help!", helpScreen, "link"));
+
+const info = () => core.roundInfo(game, content, round());
+
+// A card that turns over when tapped, and turns itself back. The secret is on
+// the page only while the card is face up.
+function secretCard(r, small, onSeen) {
+  const face = h("span", { className: "face" });
+  const card = h("button", { type: "button", className: small ? "card small" : "card", onclick: () => (up ? hide() : reveal()) },
+    h("span", { className: "turn" }, h("span", { className: "back" }, small ? smallBack() : cardBack()), face));
+  let up = false, timer;
   function hide() {
     clearTimeout(timer);
-    visible = false;
-    top.textContent = "Your secret";
-    bottom.textContent = "is hidden";
-    hold.textContent = tap ? "Tap to show" : "Hold to show";
+    up = false;
+    face.replaceChildren();
+    card.classList.remove("up");
+    card.setAttribute("aria-label", "Your card, face down. Tap to turn it over.");
   }
   function reveal() {
-    visible = true;
-    [top.textContent, bottom.textContent] = lines;
-    if (tap) {
-      hold.textContent = "Tap to hide";
-      timer = setTimeout(hide, SECRET_SECONDS * 1000);
-    }
+    up = true;
+    const lines = r.impostor === mine.player
+      ? ["You are the impostor,", "nun the wiser"]
+      : ["The word is", r.word];
+    face.replaceChildren(h("span", {}, lines[0]), h("strong", {}, lines[1]));
+    card.classList.add("up");
+    card.removeAttribute("aria-label");
+    timer = setTimeout(hide, SECRET_SECONDS * 1000);
+    onSeen?.();
   }
   hide();
   hideSecret = hide;
-
-  hold.addEventListener("contextmenu", (e) => e.preventDefault());
-  if (tap) {
-    hold.addEventListener("click", () => (visible ? hide() : reveal()));
-  } else {
-    const isKey = (e) => e.key === " " || e.key === "Enter";
-    hold.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
-    hold.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
-      hold.setPointerCapture(e.pointerId);
-      reveal();
-    });
-    for (const end of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) hold.addEventListener(end, hide);
-    hold.addEventListener("keydown", (e) => { if (isKey(e)) { e.preventDefault(); if (!e.repeat) reveal(); } });
-    hold.addEventListener("keyup", (e) => { if (isKey(e)) { e.preventDefault(); hide(); } });
-  }
-
-  const confess = button("Confess", () => ask(
-    "Has the group finished accusing? If the impostor was caught, they guess the word before anyone taps Confess.",
-    ["Confess", () => { mine.confessed = true; save(); confessionScreen(); }, "main"],
-    ["Not yet"]), "main");
-  return h("div", { className: "bottom" },
-    h("div", { className: "secret" }, top, bottom),
-    h("div", { className: "actions" }, hold, confess));
+  return card;
 }
 
-function confessionScreen() {
-  const r = core.roundInfo(game, content, round());
+const wordBoard = (r) => h("section", { className: "board" },
+  h("h2", {}, r.theme),
+  h("ul", {}, r.words.map((w) => h("li", {}, w))));
+
+function cardScreen() {
+  const ready = button("I know my secret", () => go("play"), "main");
+  ready.disabled = true;
   show("",
-    h("h1", { className: "reveal" }, `${sister(r.impostor)} was really ${r.story}.`),
-    h("p", { className: "reveal" }, `The word was ${r.word}.`),
-    h("h2", {}, "What happened?"),
-    h("div", { className: "stack" }, core.OUTCOMES.map((o) => button(LONG[o], () => {
-      mine.outcomes.push(o);
-      mine.confessed = false;
-      save();
-      resume();
-    }))));
+    bar(),
+    h("h1", { className: "center" }, `${sister(mine.player)}, turn over your card`),
+    h("p", { className: "center" }, "Don’t let anyone see it."),
+    secretCard(info(), false, () => { ready.disabled = false; }),
+    ready);
 }
+
+function playScreen() {
+  const r = info();
+  const twice = core.timesAround(game.names.length) === 2;
+  show("play",
+    bar(),
+    wordBoard(r),
+    h("p", {}, h("strong", {}, `${sister(r.starter)} starts.`),
+      ` Take turns giving a one-word clue to the secret word. Go around ${twice ? "twice" : "once"}.`),
+    h("p", {}, "Talk it over. Then count to three and all point at the impostor."),
+    h("div", { className: "bottom" }, secretCard(r, true), button("We have voted", () => go("verdict"), "main")));
+}
+
+function verdictScreen() {
+  show("",
+    bar(),
+    h("h1", {}, "Did you catch the impostor?"),
+    h("p", {}, "Whoever got the most votes must now tell the truth."),
+    h("div", { className: "stack" },
+      button("Yes, caught", () => go("guess", true)),
+      button("No, the impostor escaped", () => go("reveal", false))),
+    h("p", { className: "quiet" }, "If the vote was a tie, vote again between those players. If it is still a tie, the impostor escapes."));
+}
+
+function guessScreen() {
+  show("guess",
+    bar(),
+    h("h1", {}, "One last guess"),
+    h("p", {}, "The impostor names the secret word."),
+    wordBoard(info()),
+    button("Reveal the word", () => go("reveal"), "main"));
+}
+
+function revealScreen() {
+  const r = info();
+  const last = round() === game.rounds;
+  show("",
+    bar(),
+    h("section", { className: "paper" },
+      h("h1", {}, `${sister(r.impostor)} was really ${r.story}.`),
+      h("p", {}, "The word was ", h("strong", {}, r.word), ".")),
+    mine.caught
+      ? h("div", { className: "stack" },
+        h("h2", {}, "Was the guess right?"),
+        button("Yes", () => record("guessed")),
+        button("No", () => record("wrong")))
+      : button(last ? "See who won" : "Next round", () => record("escaped"), "main"));
+}
+
+function helpScreen() {
+  show("",
+    h("h1", {}, "Help!"),
+    h("div", { className: "stack" },
+      button("How do we play?", () => howTo(helpScreen)),
+      button("What’s the score?", scoresScreen),
+      button("Someone gave the word away", () => ask(
+        "Skip this round? Nobody gets any points. Everyone needs to do this on their own phone.",
+        ["Skip this round", () => record("spoiled"), "main"],
+        ["Cancel"])),
+      button("My phone is on the wrong round", () => ask(
+        "If your phone is ahead, tap Back until it matches the others. If it is behind, keep going until it catches up.",
+        ["OK", resume, "main"])),
+      button(`I’m not ${sister(mine.player)}`, whichScreen),
+      leaveButton()),
+    button("Back to the game", resume, "main"));
+}
+
+const leaveButton = () => button("Leave this game", () => ask(
+  "Leave this game? This phone will forget the game and its scores.",
+  ["Leave", () => { forget(); title(); }, "main"],
+  ["Cancel"]));
 
 function scoresScreen() {
   const points = core.scores(game, content, mine.outcomes);
@@ -394,32 +446,21 @@ function scoresScreen() {
     const change = button("", () => ask(`What happened in round ${i + 1}?`,
       ...core.OUTCOMES.map((x) => [LONG[x], () => { mine.outcomes[i] = x; save(); scoresScreen(); }]),
       ["Cancel", null, "link"]), "link");
-    change.append(h("span", {}, `Round ${i + 1}: ${game.names[r.impostor]}, ${r.word}`), h("span", {}, SHORT[o]));
+    change.append(h("span", {}, `${i + 1}. ${game.names[r.impostor]}, ${r.word}`), h("span", {}, SHORT[o]));
     return h("li", {}, change);
   });
 
-  const again = over && (mine.organizer
-    ? button("New game", () => setUp(game), "main")
-    : h("p", {}, "To play again, scan the new code from the person who set up this game."));
-
   show("",
     h("h1", {}, heading),
-    h("table", {}, h("tbody", {}, ranked.map(([p, i]) =>
-      h("tr", {}, h("th", { scope: "row" }, sister(i)), h("td", {}, String(p)))))),
-    over && h("p", {}, "Compare your scores. If they differ, check the rounds below."),
-    again,
-    !over && button(`Back to round ${round()}`, resume, "main"),
-    past.length > 0 && h("h2", {}, "Finished rounds"),
-    past.length > 0 && h("p", { className: "quiet" }, "Tap a round to change what happened."),
-    past.length > 0 && h("ul", { className: "past" }, past),
-    past.length > 0 && button("Go back a round", () => ask(
-      `Go back to round ${mine.outcomes.length}? You will need to tap what happened in that round again.`,
-      ["Go back", () => { mine.outcomes.pop(); mine.confessed = false; save(); resume(); }, "main"],
-      ["Cancel"])),
-    button("Leave this game", () => ask(
-      "Leave this game? This phone will forget the game and its scores.",
-      ["Leave", () => { forget(); title(); }, "main"],
-      ["Cancel"])));
+    h("section", { className: "paper" }, h("table", {}, h("tbody", {}, ranked.map(([p, i]) =>
+      h("tr", {}, h("th", { scope: "row" }, sister(i)), h("td", {}, String(p))))))),
+    !over && button("Back to the game", resume, "main"),
+    over && (mine.organizer
+      ? button("New game", () => setUp(game), "main")
+      : h("p", {}, "To play again, scan the new code from the person who set up this game.")),
+    past.length > 0 && h("details", {}, h("summary", {}, "Change a result"), h("ul", { className: "past" }, past)),
+    over && button("Back", goBack, "link"),
+    over && leaveButton());
 }
 
 // ---- Start ----

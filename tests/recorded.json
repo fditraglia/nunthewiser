@@ -3,8 +3,8 @@
   "link": "g=convent2&r=10&t=fffff&p=Ana,Ben,Cara,Dan",
   "rounds": [
    [
-    "Shakespeare plays",
-    "A Midsummer Night's Dream",
+    "Movies",
+    "Harry Potter",
     "Ana",
     "Cara",
     "a ghost hunter"
@@ -59,8 +59,8 @@
     "three raccoons in a habit"
    ],
    [
-    "Places to hide",
-    "lighthouse",
+    "Places",
+    "convent",
     "Cara",
     "Dan",
     "a time traveler, off by 400 years"
@@ -163,7 +163,7 @@
    ],
    [
     "Weather",
-    "sleet",
+    "humidity",
     "Ben",
     "Ana",
     "a substitute teacher"
@@ -223,8 +223,8 @@
     "a spy from the convent next door"
    ],
    [
-    "Shakespeare plays",
-    "Antony and Cleopatra",
+    "Movies",
+    "E.T.",
     "Hugo",
     "Gita",
     "a mime who couldn't explain"
@@ -258,8 +258,8 @@
     "a real estate agent measuring the chapel"
    ],
    [
-    "Shakespeare plays",
-    "Henry V",
+    "Movies",
+    "Titanic",
     "Gita",
     "Gita",
     "a tax inspector"
@@ -293,8 +293,8 @@
     "a ghost hunter"
    ],
    [
-    "Shakespeare plays",
-    "The Tempest",
+    "Movies",
+    "Frozen",
     "Eve",
     "Hugo",
     "an escaped penguin"

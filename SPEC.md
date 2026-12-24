@@ -7,7 +7,7 @@ Write all text, word lists and art from scratch. Copy nothing from any published
 ## How a round works
 
 1. Every player turns over a card on their own phone. Each sister's card says "The word is rain". The impostor's says "You are the impostor". Every phone then shows the same 16 words, one of which is the secret word.
-2. The app names a sister to start. Going clockwise, each player says one word related to the secret word. Groups of 3 or 4 go around twice; larger groups go around once. Nobody may use a word from any entry on the list or repeat a clue. A player who does so gives another clue.
+2. The app names a sister to start. Going clockwise, each player says one word related to the secret word. Groups of 3 or 4 go around twice; larger groups go around once. Nobody may repeat a clue or use any form of a word on the list, so "mouse" is not allowed if the list has "Three Blind Mice". A player who does so gives another clue.
 3. Everyone discusses who the impostor is. Lying is allowed.
 4. **The accusation:** on a count of three, everyone points at a suspect. Most votes is accused. If tied, everyone votes again, choosing between the tied players. Nobody may vote for themselves. If still tied, the impostor escapes.
 5. The accused says truthfully whether they are the impostor. If they are not, the impostor has escaped. A caught impostor gets one guess at the word, aloud.
@@ -65,25 +65,25 @@ Keep themes and cover stories in JSON files that anyone can edit.
 **Themes:** use these 20 lists of 16. For any new theme, every entry should suggest at least six different clues, and a good clue should fit at least three other entries. Stories, people and places work best. Two or three less familiar entries per list are welcome, because bluffing is fun for honest nuns too.
 
 - **Fairy tales:** Cinderella, Snow White, Sleeping Beauty, Rapunzel, Hansel and Gretel, Little Red Riding Hood, Goldilocks, Three Little Pigs, Jack and the Beanstalk, The Frog Prince, Rumpelstiltskin, Beauty and the Beast, The Little Mermaid, The Ugly Duckling, Pinocchio, Puss in Boots
-- **Shakespeare plays:** Hamlet, Macbeth, Romeo and Juliet, Othello, King Lear, Julius Caesar, A Midsummer Night's Dream, The Tempest, Twelfth Night, Much Ado About Nothing, The Merchant of Venice, The Taming of the Shrew, As You Like It, Richard III, Henry V, Antony and Cleopatra
-- **Musicals:** The Sound of Music, Cats, Annie, Grease, Hamilton, Wicked, Les Misérables, The Phantom of the Opera, West Side Story, Chicago, The Lion King, Mamma Mia!, Oklahoma!, My Fair Lady, Guys and Dolls, Fiddler on the Roof
+- **Movies:** Jaws, Titanic, Star Wars, Jurassic Park, E.T., The Wizard of Oz, Rocky, The Godfather, Ghostbusters, Toy Story, Home Alone, Indiana Jones, King Kong, Finding Nemo, Harry Potter, Frozen
+- **Musicals:** The Sound of Music, Cats, Annie, Grease, Hamilton, Wicked, Les Misérables, The Phantom of the Opera, West Side Story, Chicago, The Lion King, Mamma Mia!, Oklahoma!, My Fair Lady, Mary Poppins, Fiddler on the Roof
 - **Nursery rhymes:** Humpty Dumpty, Jack and Jill, London Bridge, Three Blind Mice, Little Bo-Peep, Baa Baa Black Sheep, Hickory Dickory Dock, Little Miss Muffet, Old MacDonald, Itsy Bitsy Spider, Twinkle Twinkle, Rock-a-bye Baby, Hey Diddle Diddle, Old King Cole, Mary's Little Lamb, Ring Around the Rosie
-- **Greek myths:** Zeus, Medusa, Icarus, Pandora, Hercules, Midas, The Minotaur, The Trojan Horse, Narcissus, Achilles, Pegasus, The Cyclops, Poseidon, Aphrodite, Sisyphus, Orpheus
-- **Bible stories:** Noah's Ark, Adam and Eve, David and Goliath, Jonah and the Whale, Crossing the Red Sea, The Nativity, The Tower of Babel, Daniel and the Lions, Samson and Delilah, Joseph's Coat, The Last Supper, The Prodigal Son, The Good Samaritan, The Ten Commandments, Cain and Abel, The Wedding at Cana
+- **Greek myths:** Zeus, Medusa, Icarus, Pandora, Hercules, Midas, The Minotaur, The Trojan Horse, Narcissus, Achilles, Pegasus, The Cyclops, Poseidon, Aphrodite, Sisyphus, Hades
+- **Bible stories:** Noah's Ark, Adam and Eve, David and Goliath, Jonah and the Whale, Crossing the Red Sea, The Nativity, The Tower of Babel, Daniel and the Lions, Samson and Delilah, Joseph's Coat, The Last Supper, The Prodigal Son, The Good Samaritan, The Ten Commandments, Cain and Abel, Feeding the Five Thousand
 - **Historical figures:** Cleopatra, Napoleon, Isaac Newton, Joan of Arc, Leonardo da Vinci, Queen Victoria, Henry VIII, Genghis Khan, Marie Antoinette, Albert Einstein, Abraham Lincoln, Christopher Columbus, Florence Nightingale, William Shakespeare, Mozart, Galileo
-- **Classic monsters:** vampire, werewolf, mummy, zombie, ghost, witch, Frankenstein's monster, dragon, troll, headless horseman, sea serpent, yeti, goblin, banshee, gargoyle, skeleton
-- **Holidays:** Christmas, Halloween, Easter, Thanksgiving, Valentine's Day, New Year's Eve, St. Patrick's Day, Hanukkah, Diwali, Mother's Day, Independence Day, Carnival, Eid, April Fools' Day, Lunar New Year, May Day
+- **Classic monsters:** vampire, werewolf, mummy, zombie, ghost, witch, Frankenstein's monster, dragon, troll, headless horseman, sea serpent, yeti, goblin, demon, gargoyle, skeleton
+- **Holidays:** Christmas, Halloween, Easter, Thanksgiving, Valentine's Day, New Year's Eve, St. Patrick's Day, Hanukkah, Diwali, Mother's Day, Independence Day, Mardi Gras, Eid, April Fools' Day, Lunar New Year, Groundhog Day
 - **In the villain's lair:** shark tank, trapdoor, white cat, volcano, laser, henchman, secret tunnel, self-destruct button, escape pod, throne, dungeon, control room, world map, safe, cape, piranhas
 - **Jobs:** dentist, surgeon, butcher, pirate, burglar, astronaut, magician, firefighter, chef, spy, farmer, judge, beekeeper, pilot, barber, clown
 - **Countries:** Italy, France, Japan, Brazil, Egypt, Australia, Greece, Mexico, India, Canada, Switzerland, Iceland, Spain, China, Scotland, Jamaica
 - **Cities:** Paris, Rome, New York, London, Tokyo, Venice, Las Vegas, Sydney, Cairo, Rio de Janeiro, Amsterdam, Los Angeles, Moscow, Athens, Istanbul, Barcelona
 - **Animals:** penguin, elephant, shark, owl, kangaroo, cat, crocodile, horse, bat, octopus, snake, peacock, polar bear, monkey, camel, bee
-- **Places to hide:** attic, cellar, cave, wardrobe, convent, submarine, circus, treehouse, lighthouse, bakery, haystack, barn, theater, cemetery, castle, desert island
+- **Places:** attic, cellar, cave, wardrobe, convent, submarine, circus, treehouse, lighthouse, museum, haystack, barn, theater, cemetery, castle, desert island
 - **Food:** pizza, sushi, spaghetti, tacos, curry, pancakes, soup, hamburger, ice cream, cheese, chocolate, salad, popcorn, oysters, fondue, birthday cake
 - **Sports:** boxing, tennis, golf, swimming, fencing, ice hockey, figure skating, surfing, soccer, baseball, basketball, sumo wrestling, archery, gymnastics, skiing, horse racing
 - **Inventions:** wheel, telephone, light bulb, airplane, printing press, clock, camera, internet, umbrella, toilet, telescope, compass, bicycle, refrigerator, fireworks, television
-- **Weather:** rain, snow, hail, fog, wind, thunder, lightning, frost, sunshine, clouds, rainbow, tornado, sleet, hurricane, heatwave, drought
-- **At the convent:** bell, candle, choir, garden, cloister, library, chapel, veil, organ, gate, bench, window, bread, staircase, tower, sandals
+- **Weather:** rain, snow, hail, fog, wind, thunder, lightning, frost, sunshine, clouds, rainbow, tornado, humidity, hurricane, heatwave, drought
+- **At the convent:** bell, candle, choir, garden, habit, library, chapel, veil, organ, gate, bench, window, bread, staircase, tower, sandals
 
 **Cover stories:** "Sister Dan was really..."
 

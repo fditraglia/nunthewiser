@@ -22,25 +22,25 @@
     ]
   },
   {
-    "id": "shakespeare-plays",
-    "name": "Shakespeare plays",
+    "id": "movies",
+    "name": "Movies",
     "words": [
-      "Hamlet",
-      "Macbeth",
-      "Romeo and Juliet",
-      "Othello",
-      "King Lear",
-      "Julius Caesar",
-      "A Midsummer Night's Dream",
-      "The Tempest",
-      "Twelfth Night",
-      "Much Ado About Nothing",
-      "The Merchant of Venice",
-      "The Taming of the Shrew",
-      "As You Like It",
-      "Richard III",
-      "Henry V",
-      "Antony and Cleopatra"
+      "Jaws",
+      "Titanic",
+      "Star Wars",
+      "Jurassic Park",
+      "E.T.",
+      "The Wizard of Oz",
+      "Rocky",
+      "The Godfather",
+      "Ghostbusters",
+      "Toy Story",
+      "Home Alone",
+      "Indiana Jones",
+      "King Kong",
+      "Finding Nemo",
+      "Harry Potter",
+      "Frozen"
     ]
   },
   {
@@ -61,7 +61,7 @@
       "Mamma Mia!",
       "Oklahoma!",
       "My Fair Lady",
-      "Guys and Dolls",
+      "Mary Poppins",
       "Fiddler on the Roof"
     ]
   },
@@ -106,7 +106,7 @@
       "Poseidon",
       "Aphrodite",
       "Sisyphus",
-      "Orpheus"
+      "Hades"
     ]
   },
   {
@@ -128,7 +128,7 @@
       "The Good Samaritan",
       "The Ten Commandments",
       "Cain and Abel",
-      "The Wedding at Cana"
+      "Feeding the Five Thousand"
     ]
   },
   {
@@ -170,7 +170,7 @@
       "sea serpent",
       "yeti",
       "goblin",
-      "banshee",
+      "demon",
       "gargoyle",
       "skeleton"
     ]
@@ -190,11 +190,11 @@
       "Diwali",
       "Mother's Day",
       "Independence Day",
-      "Carnival",
+      "Mardi Gras",
       "Eid",
       "April Fools' Day",
       "Lunar New Year",
-      "May Day"
+      "Groundhog Day"
     ]
   },
   {
@@ -308,8 +308,8 @@
     ]
   },
   {
-    "id": "places-to-hide",
-    "name": "Places to hide",
+    "id": "places",
+    "name": "Places",
     "words": [
       "attic",
       "cellar",
@@ -320,7 +320,7 @@
       "circus",
       "treehouse",
       "lighthouse",
-      "bakery",
+      "museum",
       "haystack",
       "barn",
       "theater",
@@ -411,7 +411,7 @@
       "clouds",
       "rainbow",
       "tornado",
-      "sleet",
+      "humidity",
       "hurricane",
       "heatwave",
       "drought"
@@ -425,7 +425,7 @@
       "candle",
       "choir",
       "garden",
-      "cloister",
+      "habit",
       "library",
       "chapel",
       "veil",

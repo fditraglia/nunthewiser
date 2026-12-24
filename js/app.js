@@ -160,7 +160,7 @@ function howTo(back) {
     h("ol", {},
       item("Look at your card. If you are a nun, it shows the secret word. If not, it says that you are the impostor."),
       item("Everyone sees the same 16 words. The secret word is one of them."),
-      item("Take turns saying one word related to the secret word. You can’t repeat a clue or use a word on the list."),
+      item("Take turns saying one word related to the secret word. You can’t repeat a clue or use any form of a word on the list."),
       item("Discuss who the impostor is. On the count of three, everyone points at one person."),
       item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
       item("If the impostor is caught, they get one guess at the secret word.")),

@@ -131,7 +131,7 @@ function title() {
       h("p", { className: "tagline" }, "There’s an impostor hiding in the convent."),
       h("p", { className: "quiet" }, "A party game for 3–8 players")),
     h("div", { className: "stack" },
-      button("Open the convent", () => setUp(), "main"),
+      button("Enter the convent", () => setUp(), "main"),
       button("How to play", () => howTo(title))));
 }
 

@@ -6,7 +6,7 @@ Write all text, word lists and art from scratch. Copy nothing from any published
 
 ## How a round works
 
-1. Every player turns over a card on their own phone. Each sister's card says "The word is rain". The impostor's says "You are the impostor, nun the wiser". Every phone then shows the same 16 words, one of which is the secret word.
+1. Every player turns over a card on their own phone. Each sister's card says "The word is rain". The impostor's says "You are the impostor". Every phone then shows the same 16 words, one of which is the secret word.
 2. The app names a sister to start. Going clockwise, each player says one word related to the secret word. Groups of 3 or 4 go around twice; larger groups go around once. Nobody may use a word from any entry on the list or repeat a clue. A player who does so gives another clue.
 3. Everyone discusses who the impostor is. Lying is allowed.
 4. **The accusation:** on a count of three, everyone points at a suspect. Most votes is accused. If tied, everyone votes again, choosing between the tied players. Nobody may vote for themselves. If still tied, the impostor escapes.
@@ -24,26 +24,26 @@ The app keeps the score. Each player taps whether the impostor was caught, and i
 Each screen gives one instruction and has one main button. During a round, show only what players need at that moment and cannot already know. Rules that never change belong in "How to play". Do not add anything unimportant that looks important: rare options belong behind "Help!" or "More options".
 
 1. **Title:** "Open the convent" and "How to play".
-2. **Who is playing?** Enter the player names. Names can be first names or nicknames, up to 12 characters, and must all be different. Start with three empty boxes. "Add a player" adds another, up to eight, and any box can be removed while there are more than three. Every box must have a name before continuing, so the number of players is always the number of names. Behind "More options" are the number of rounds (1 to 16, starting at 10) and the themes, which all start ticked. At least one must stay ticked. The main button is "Deal the cards".
+2. **Who is playing?** Enter the player names. Names can be first names or nicknames, up to 12 characters, and must all be different. Start with three empty boxes. "Add a player" adds another, up to eight, and any box can be removed while there are more than three. Every box must have a name before continuing, so the number of players is always the number of names. Behind "More options" are the number of rounds (1 to 16, starting at 10) and the themes, which all start ticked. At least one must stay ticked. The main button is "Next".
 3. **Join the convent:** a QR code and a link to copy. The names, number of rounds and themes travel in the link, so nobody else has to enter them.
 4. **Which sister are you?** One button per player, such as "Sister Dan".
 5. **Each round,** with the round number, "Back" and "Help!" at the top:
-   1. **"Sister Dan, peek at your card":** a large card, face down. Once it has been turned over, "I know my secret" continues.
-   2. **The words:** the theme and its 16 words on a white card, then "Sister Cara starts. Go around twice." A small copy of the player's card can be turned over again. "We have voted" continues.
-   3. **"Did you catch the impostor?"** "Yes, caught" or "No, the impostor escaped".
+   1. **"Sister Dan, peek at your card":** a large card, face down. Once it has been turned over, "Got it" continues.
+   2. **The words:** the theme and its 16 words on a white card, then "Sister Cara starts. Go around twice." A small copy of the player's card can be turned over again. "We've voted" continues.
+   3. **"Did you catch the impostor?"** "Yes" or "No".
    4. **"Impostor, what's the word?",** only if caught: the 16 words again and "Reveal the word".
    5. **The reveal:** "Sister Dan was really a jewel thief. The word was rain." If the impostor was caught, "Was the guess right?" with "Yes" and "No", which lead to the next round. Otherwise "Next round".
 6. **Final scores:** the winner and every player's total. Only the phone that set up the game shows "New game", which starts again with the same names, number of rounds and themes filled in. The other phones say "To play again, scan the new code from the person who set up this game."
 
 "Back" undoes one tap at a time, including into the previous round, so a wrong answer is easy to correct.
 
-**Help!** lists problems in the players' own words: "How do we play?", "What's the score?", "Someone gave the word away" (skips the round, after asking), "My phone is on the wrong round", "I'm not Sister Dan" and "Leave this game" (after asking). The scores include "Change a result", which lets the player correct any finished round.
+**Help!** lists problems in the players' own words: "How to play", "What's the score?", "Someone gave the word away" (skips the round, after asking), "My phone is on the wrong round", "I'm not Sister Dan" and "Leave this game" (after asking). The scores include "Change a result", which lets the player correct any finished round.
 
 ## Keeping the secret
 
 - The secret is on a card. Tapping the card turns it over, and tapping again turns it back. It also turns itself back after five seconds, and whenever the player switches to another app, locks the phone or refreshes the page. There is no second way to do this and no setting for it.
 - Both roles look identical apart from the words: same layout, size, color and art. No sound or vibration.
-- Show both messages as a small line above a large one, on a card that is always the same size: "The word is" above "rain", and "You are the impostor," above "nun the wiser". Long entries must fit without changing the card.
+- Show both messages as a small line above a large one, on a card that is always the same size: "The word is" above "rain", and "You are the" above "impostor". Long entries must fit without changing the card.
 - Never highlight the secret word in the list. The order in which the 16 words are displayed must give no clue to the order in which they are used as secret words.
 - Show the cover story only at the reveal. Do not hint at it on the impostor's phone.
 
@@ -115,7 +115,7 @@ Keep themes and cover stories in JSON files that anyone can edit.
 - Title: four nuns in stained-glass windows, one with a mustache and muddy sneakers. Icon: one nun's face with a sideways glance.
 - Disguise jokes appear only on the title and reveal screens.
 - The joke is always the bad disguise, never faith or prayer.
-- Instructions stay in plain language. The theme lives in names and buttons.
+- Instructions stay in plain language and start with the point of the game: you are all nuns, except for one impostor. Call the players who know the word "nuns". The theme lives in names and buttons.
 - Readable in a dim room and on small phones, with WCAG AA contrast.
 - Put "None the Wiser" in the page description, so people who only hear the name can find it.
 

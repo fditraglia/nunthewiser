@@ -127,7 +127,7 @@ function title() {
   show("title",
     h("h1", {}, "Nun the Wiser"),
     windows(),
-    h("p", {}, "Everyone in the convent knows the secret word, except one impostor in a borrowed habit."),
+    h("p", {}, "You are all nuns, except for one impostor. The nuns know the secret word. The impostor doesn’t."),
     h("p", { className: "quiet" }, "For 3 to 8 people in one room, each with a phone."),
     h("div", { className: "stack" },
       button("Open the convent", () => setUp(), "main"),
@@ -145,18 +145,29 @@ function badLink() {
 }
 
 function howTo(back) {
-  show("",
+  const item = (...parts) => h("li", {}, ...parts);
+  show("rules",
     h("h1", {}, "How to play"),
-    h("p", {}, "Everyone sees the same 16 words. One of them is the secret word, and everyone knows which, except the impostor."),
-    h("p", {}, "Take turns giving a one-word clue. Show that you know the secret word, but don’t make it obvious, because the impostor is listening. You can’t repeat a clue or use a word from the list."),
-    h("p", {}, "Then talk it over, count to three, and all point at someone. Whoever gets the most votes must say truthfully whether they are the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
-    h("p", {}, "An impostor who is caught gets one guess at the secret word."),
+    h("p", { className: "lead" }, "You are all nuns, except for one impostor."),
+    h("p", {}, "The nuns know the secret word. The impostor doesn’t."),
+    h("ul", {},
+      item(h("strong", {}, "Nuns:"), " find the impostor."),
+      item(h("strong", {}, "Impostor:"), " pass as a nun, and try to work out the secret word.")),
+    h("h2", {}, "Each round"),
+    h("ol", {},
+      item("Look at your card. If you are a nun, it shows the secret word. If not, it says that you are the impostor."),
+      item("Everyone sees the same 16 words. The secret word is one of them."),
+      item("Take turns saying one word related to the secret word. You can’t repeat a clue or use a word on the list."),
+      item("Discuss who the impostor is. On the count of three, everyone points at one person."),
+      item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
+      item("If the impostor is caught, they get one guess at the secret word.")),
+    h("p", {}, "Nuns, be careful: if your clue is too obvious, the impostor will guess the word. If it is too vague, the others will think the impostor is you."),
     h("h2", {}, "Points"),
-    h("table", {}, h("tbody", {}, [
-      ["The impostor escapes", "2 for the impostor"],
-      ["Caught, but guesses the word", "1 for the impostor"],
-      ["Caught, and guesses wrong", "1 for everyone else"],
-    ].map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, b))))),
+    h("ul", {},
+      item("The impostor escapes: 2 points for the impostor."),
+      item("The impostor is caught but guesses the word: 1 point for the impostor."),
+      item("The impostor is caught and guesses wrong: 1 point for each nun.")),
+    h("p", {}, "The most points at the end wins."),
     button("Back", back, "main"));
 }
 
@@ -245,7 +256,7 @@ function setUp(from = null) {
   show("",
     h("h1", {}, "Who is playing?"),
     nameList, nameError, add, more,
-    button("Deal the cards", done, "main"),
+    button("Next", done, "main"),
     button("Back", () => (from ? resume() : title()), "link"));
 }
 
@@ -333,7 +344,7 @@ function secretCard(r, small, onSeen) {
   function reveal() {
     up = true;
     const lines = r.impostor === mine.player
-      ? ["You are the impostor,", "nun the wiser"]
+      ? ["You are the", "impostor"]
       : ["The word is", r.word];
     face.replaceChildren(h("span", {}, lines[0]), h("strong", {}, lines[1]));
     card.classList.add("up");
@@ -351,7 +362,7 @@ const wordBoard = (r) => h("section", { className: "board" },
   h("ul", {}, r.words.map((w) => h("li", {}, w))));
 
 function cardScreen() {
-  const ready = button("I know my secret", () => go("play"), "main");
+  const ready = button("Got it", () => go("play"), "main");
   ready.disabled = true;
   show("",
     bar(),
@@ -367,7 +378,7 @@ function playScreen() {
     bar(),
     wordBoard(r),
     h("p", { className: "starts" }, `${sister(r.starter)} starts. Go around ${twice ? "twice" : "once"}.`),
-    h("div", { className: "bottom" }, secretCard(r, true), button("We have voted", () => go("verdict"), "main")));
+    h("div", { className: "bottom" }, secretCard(r, true), button("We’ve voted", () => go("verdict"), "main")));
 }
 
 function verdictScreen() {
@@ -375,8 +386,8 @@ function verdictScreen() {
     bar(),
     h("h1", {}, "Did you catch the impostor?"),
     h("div", { className: "stack" },
-      button("Yes, caught", () => go("guess", true)),
-      button("No, the impostor escaped", () => go("reveal", false))));
+      button("Yes", () => go("guess", true)),
+      button("No", () => go("reveal", false))));
 }
 
 function guessScreen() {
@@ -407,7 +418,7 @@ function helpScreen() {
   show("",
     h("h1", {}, "Help!"),
     h("div", { className: "stack" },
-      button("How do we play?", () => howTo(helpScreen)),
+      button("How to play", () => howTo(helpScreen)),
       button("What’s the score?", scoresScreen),
       button("Someone gave the word away", () => ask(
         "Skip this round? Nobody gets any points. Everyone needs to do this on their own phone.",

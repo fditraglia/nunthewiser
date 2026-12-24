@@ -44,7 +44,7 @@ h1, h2, .lettering, .card strong { font-family: var(--display); }
 h1 { font-size: 2.1rem; line-height: 1.05; font-weight: 650; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
 h1:focus { outline: none; }
 h2 { font-size: 1.5rem; line-height: 1.1; font-weight: 650; margin: 0; }
-p, ul { margin: 0; }
+p, ul, ol { margin: 0; }
 .center { text-align: center; }
 .quiet { color: var(--quiet); }
 .error { font-weight: 700; border-left: 4px solid var(--red); padding-left: .75rem; }
@@ -112,6 +112,11 @@ select { width: auto; }
 main.title { justify-content: center; gap: 1.4rem; }
 .title h1 { font-size: min(4rem, 17vw); line-height: .9; text-align: center; }
 .windows { width: 100%; height: auto; display: block; }
+
+/* Rules */
+.rules ul, .rules ol { padding-left: 1.3rem; }
+.rules li + li { margin-top: .5rem; }
+.lead { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 
 /* Set up */
 .name { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: center; }

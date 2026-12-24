@@ -111,6 +111,7 @@ select { width: auto; }
 /* Title */
 main.title { justify-content: center; gap: 1.4rem; }
 .title h1 { font-size: min(4rem, 17vw); line-height: .9; text-align: center; }
+.tagline { font: 650 1.6rem/1.15 var(--display); margin-bottom: .5rem; text-wrap: balance; }
 .windows { width: 100%; height: auto; display: block; }
 
 /* Rules */

@@ -127,8 +127,9 @@ function title() {
   show("title",
     h("h1", {}, "Nun the Wiser"),
     windows(),
-    h("p", {}, "You are all nuns, except for one impostor. The nuns know the secret word. The impostor doesn’t."),
-    h("p", { className: "quiet" }, "For 3 to 8 people in one room, each with a phone."),
+    h("div", { className: "center" },
+      h("p", { className: "tagline" }, "There’s an impostor hiding in the convent."),
+      h("p", { className: "quiet" }, "A party game for 3–8 players")),
     h("div", { className: "stack" },
       button("Open the convent", () => setUp(), "main"),
       button("How to play", () => howTo(title))));

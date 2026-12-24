@@ -149,7 +149,8 @@ function howTo(back) {
     h("h1", {}, "How to play"),
     h("p", {}, "Everyone sees the same 16 words. One of them is the secret word, and everyone knows which, except the impostor."),
     h("p", {}, "Take turns giving a one-word clue. Show that you know the secret word, but don’t make it obvious, because the impostor is listening. You can’t repeat a clue or use a word from the list."),
-    h("p", {}, "Then vote. The impostor wins by escaping, or by guessing the word when caught."),
+    h("p", {}, "Then talk it over, count to three, and all point at someone. Whoever gets the most votes must say truthfully whether they are the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
+    h("p", {}, "An impostor who is caught gets one guess at the secret word."),
     h("h2", {}, "Points"),
     h("table", {}, h("tbody", {}, [
       ["The impostor escapes", "2 for the impostor"],
@@ -354,8 +355,7 @@ function cardScreen() {
   ready.disabled = true;
   show("",
     bar(),
-    h("h1", { className: "center" }, `${sister(mine.player)}, turn over your card`),
-    h("p", { className: "center" }, "Don’t let anyone see it."),
+    h("h1", { className: "center" }, `${sister(mine.player)}, peek at your card`),
     secretCard(info(), false, () => { ready.disabled = false; }),
     ready);
 }
@@ -366,9 +366,7 @@ function playScreen() {
   show("play",
     bar(),
     wordBoard(r),
-    h("p", {}, h("strong", {}, `${sister(r.starter)} starts.`),
-      ` Take turns giving a one-word clue to the secret word. Go around ${twice ? "twice" : "once"}.`),
-    h("p", {}, "Talk it over. Then count to three and all point at the impostor."),
+    h("p", { className: "starts" }, `${sister(r.starter)} starts. Go around ${twice ? "twice" : "once"}.`),
     h("div", { className: "bottom" }, secretCard(r, true), button("We have voted", () => go("verdict"), "main")));
 }
 
@@ -376,18 +374,15 @@ function verdictScreen() {
   show("",
     bar(),
     h("h1", {}, "Did you catch the impostor?"),
-    h("p", {}, "Whoever got the most votes must now tell the truth."),
     h("div", { className: "stack" },
       button("Yes, caught", () => go("guess", true)),
-      button("No, the impostor escaped", () => go("reveal", false))),
-    h("p", { className: "quiet" }, "If the vote was a tie, vote again between those players. If it is still a tie, the impostor escapes."));
+      button("No, the impostor escaped", () => go("reveal", false))));
 }
 
 function guessScreen() {
   show("guess",
     bar(),
-    h("h1", {}, "One last guess"),
-    h("p", {}, "The impostor names the secret word."),
+    h("h1", {}, "Impostor, what’s the word?"),
     wordBoard(info()),
     button("Reveal the word", () => go("reveal"), "main"));
 }

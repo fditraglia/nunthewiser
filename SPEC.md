@@ -21,17 +21,17 @@ The app keeps the score. Each player taps whether the impostor was caught, and i
 
 ## Screens
 
-Each screen gives one instruction and has one main button. Do not add anything unimportant that looks important: rare options belong behind "Help!" or "More options".
+Each screen gives one instruction and has one main button. During a round, show only what players need at that moment and cannot already know. Rules that never change belong in "How to play". Do not add anything unimportant that looks important: rare options belong behind "Help!" or "More options".
 
 1. **Title:** "Open the convent" and "How to play".
 2. **Who is playing?** Enter the player names. Names can be first names or nicknames, up to 12 characters, and must all be different. Start with three empty boxes. "Add a player" adds another, up to eight, and any box can be removed while there are more than three. Every box must have a name before continuing, so the number of players is always the number of names. Behind "More options" are the number of rounds (1 to 16, starting at 10) and the themes, which all start ticked. At least one must stay ticked. The main button is "Deal the cards".
 3. **Join the convent:** a QR code and a link to copy. The names, number of rounds and themes travel in the link, so nobody else has to enter them.
 4. **Which sister are you?** One button per player, such as "Sister Dan".
 5. **Each round,** with the round number, "Back" and "Help!" at the top:
-   1. **"Sister Dan, turn over your card":** a large card, face down. Once it has been turned over, "I know my secret" continues.
-   2. **The words:** the theme and its 16 words on a white card, who starts, how many times to go around, and a reminder to talk and then point. A small copy of the player's card can be turned over again. "We have voted" continues.
-   3. **"Did you catch the impostor?"** "Yes, caught" or "No, the impostor escaped", with the rule for ties.
-   4. **"One last guess",** only if caught: the 16 words again and "Reveal the word".
+   1. **"Sister Dan, peek at your card":** a large card, face down. Once it has been turned over, "I know my secret" continues.
+   2. **The words:** the theme and its 16 words on a white card, then "Sister Cara starts. Go around twice." A small copy of the player's card can be turned over again. "We have voted" continues.
+   3. **"Did you catch the impostor?"** "Yes, caught" or "No, the impostor escaped".
+   4. **"Impostor, what's the word?",** only if caught: the 16 words again and "Reveal the word".
    5. **The reveal:** "Sister Dan was really a jewel thief. The word was rain." If the impostor was caught, "Was the guess right?" with "Yes" and "No", which lead to the next round. Otherwise "Next round".
 6. **Final scores:** the winner and every player's total. Only the phone that set up the game shows "New game", which starts again with the same names, number of rounds and themes filled in. The other phones say "To play again, scan the new code from the person who set up this game."
 

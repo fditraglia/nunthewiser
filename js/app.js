@@ -253,7 +253,7 @@ function setUp(from = null) {
   }
 
   more.append(
-    h("summary", {}, "More options"),
+    h("summary", {}, "Rounds and themes"),
     h("div", { className: "row" }, h("label", { htmlFor: "rounds" }, "Number of rounds"), rounds),
     h("div", { className: "row" }, h("h2", {}, "Themes"), all),
     h("div", { className: "themes" }, content.themes.map((t, i) => h("label", {}, boxes[i], t.name))),

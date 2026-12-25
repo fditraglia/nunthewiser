@@ -44,7 +44,7 @@ test("phones that open the same link agree on every round", () => {
 
 test("each round is valid, and words never repeat within a game", () => {
   for (let i = 0; i < 1000; i++) {
-    const themes = i % 4 === 0 ? [i % 20] : ALL.filter((t) => (t + i) % (1 + (i % 6)) === 0);
+    const themes = i % 4 === 0 ? [i % ALL.length] : ALL.filter((t) => (t + i) % (1 + (i % 6)) === 0);
     const g = game(i, 3 + (i % 6), 16, themes);
     const names = new Set(themes.map((t) => content.themes[t].name));
     const rounds = play(g);
@@ -82,7 +82,7 @@ test("impostors and starters are spread evenly and are independent", () => {
 test("words are spread evenly over their positions in the displayed list", () => {
   const first = Array(16).fill(0), second = Array(16).fill(0);
   for (let i = 0; i < 20000; i++) {
-    const [a, b] = play(game(i, 4, 2, [i % 20]));
+    const [a, b] = play(game(i, 4, 2, [i % ALL.length]));
     first[a.words.indexOf(a.word)]++;
     second[b.words.indexOf(b.word)]++;
   }
@@ -114,8 +114,8 @@ test("scores follow the rules, and correcting an outcome recalculates them", () 
 });
 
 test("names: unusual ones survive the link, bad ones are refused", () => {
-  const g = { seed: "abcd2345", names: ["Zoë, Jr.", "O'Brien", "<b>&#=%", "Ștefan", "李雷", "🐧"], rounds: 3, themes: [0, 19] };
-  assert.deepEqual(core.decodeGame(core.encodeGame(g), 20), g);
+  const g = { seed: "abcd2345", names: ["Zoë, Jr.", "O'Brien", "<b>&#=%", "Ștefan", "李雷", "🐧"], rounds: 3, themes: [0, ALL.length - 1] };
+  assert.deepEqual(core.decodeGame(core.encodeGame(g), ALL.length), g);
   assert.equal(core.nameProblem(["Ana", " ", "Cara"]).index, 1);
   assert.equal(core.nameProblem(["Ana", "Ben", "ana "]).index, 2);
   assert.equal(core.nameProblem(["Ana", "Ben", "Bartholomew III"]).index, 2);
@@ -128,11 +128,11 @@ test("groups of 3 or 4 go around twice, and larger groups once", () => {
 
 test("damaged links are refused", () => {
   const good = core.encodeGame(game(1, 3, 10));
-  assert.ok(core.decodeGame(good, 20));
+  assert.ok(core.decodeGame(good, ALL.length));
   for (const bad of ["", "#", "hello", good.slice(0, 20), good.replace("r=10", "r=17"), good.replace("r=10", "r=0"),
-    good.replace("t=fffff", "t=0"), good.replace("t=fffff", "t=1fffff"), good.replace("Ana", "Ben"),
+    good.replace(/t=\w+/, "t=0"), good.replace(/t=\w+/, `t=${(2 ** ALL.length).toString(16)}`), good.replace("Ana", "Ben"),
     good.replace("Ana", "%E0%A4%A"), good.replace("Ana,", ""), `${core.encodeGame(game(1, 8, 10))},Ivy`]) {
-    assert.equal(core.decodeGame(bad, 20), null, bad);
+    assert.equal(core.decodeGame(bad, ALL.length), null, bad);
   }
 });
 

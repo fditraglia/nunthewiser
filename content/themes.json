@@ -83,7 +83,7 @@
       "Rock-a-bye Baby",
       "Hey Diddle Diddle",
       "Old King Cole",
-      "Mary’s Little Lamb",
+      "Mary Had a Little Lamb",
       "Ring Around the Rosie"
     ]
   },
@@ -314,14 +314,14 @@
       "attic",
       "cellar",
       "cave",
-      "wardrobe",
+      "airport",
       "convent",
       "submarine",
       "circus",
       "treehouse",
       "lighthouse",
       "museum",
-      "haystack",
+      "zoo",
       "barn",
       "theater",
       "cemetery",
@@ -437,6 +437,28 @@
       "staircase",
       "tower",
       "sandals"
+    ]
+  },
+  {
+    "id": "shakespeare-plays",
+    "name": "Shakespeare plays",
+    "words": [
+      "Hamlet",
+      "Macbeth",
+      "Romeo and Juliet",
+      "Othello",
+      "King Lear",
+      "Julius Caesar",
+      "A Midsummer Night’s Dream",
+      "The Tempest",
+      "Twelfth Night",
+      "Much Ado About Nothing",
+      "The Merchant of Venice",
+      "The Taming of the Shrew",
+      "As You Like It",
+      "Richard III",
+      "Henry V",
+      "Antony and Cleopatra"
     ]
   }
 ]

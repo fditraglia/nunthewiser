@@ -15,7 +15,7 @@ One person enters the players' names and shows a QR code, and everyone else scan
 - Each screen has one instruction and one main button.
 - During a round, show only what players need at that moment and cannot already know. Everything else belongs in "How to play" or behind "Help!".
 - Do not add anything unimportant that looks important.
-- The impostor's phone must look the same as everyone else's until you read the card. Every card has a silly portrait in the same layout, so that neither a glance nor a laugh gives the impostor away. No sound or vibration.
+- The impostor's phone must look the same as everyone else's, apart from the front of the card. There are only two card fronts, a normal nun and the nun with the mustache, so that nobody looks for a meaning in them. No sound or vibration.
 - Black table, white cards, one red. The joke is always the bad disguise, never faith or prayer.
 - No tracking, no accounts, and nothing loaded from other sites.
 

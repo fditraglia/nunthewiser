@@ -65,66 +65,12 @@ export function smallBack() {
   </svg>`);
 }
 
-// ---- Portraits on the front of the cards ----
-// Every card has one, in the same frame and with the same amount of black, white
-// and red, so that a glance across the table does not give the impostor away.
-
-const eye = (x, y, dx = 0, dy = 0, r = 7) => `
-  <circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#000" stroke-width="2"/>
-  <circle cx="${x + dx}" cy="${y + dy}" r="3.200"/>`;
-const line = (d, w = 2.5) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-const NUNS = [
-  { line: "You’re a nun who is half asleep.", face: `
-    ${line("M80 72q7 6 14 0M106 72q7 6 14 0")}${line("M80 60q7-3 13 0M107 60q6-3 13 0", 2)}
-    <ellipse cx="100" cy="92" rx="5" ry="6"/>
-    <text x="142" y="62" class="lettering" font-size="22" fill="#fff">z</text><text x="152" y="44" class="lettering" font-size="30" fill="#fff">z</text>` },
-  { line: "You’re a nun in sunglasses.", face: `
-    <path d="M76 62h48v6q0 14-11 14-10 0-12-12h-2q-2 12-12 12-11 0-11-14z"/>
-    <path d="M82 67l6 8M108 67l6 8" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>
-    ${line("M90 95q10 6 18-3")}` },
-  { line: "You’re a nun with bubble gum.", face: `
-    ${eye(88, 66, 1, 3)}${eye(112, 66, -1, 3)}${line("M81 53q7-4 13 0M106 53q7-4 13 0", 2)}
-    <circle cx="100" cy="97" r="15" fill="#c8102e" stroke="#000" stroke-width="2.500"/>
-    <path d="M91 92q2-6 8-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` },
-  { line: "You’re a nun who saw everything.", face: `
-    ${eye(87, 69, 0, 0, 10)}${eye(113, 69, 0, 0, 10)}${line("M78 52q8-7 15-3M107 49q8-4 15 3", 2)}
-    <ellipse cx="100" cy="95" rx="4" ry="5"/>` },
-];
-
-const IMPOSTORS = [
-  { line: "You’re a raccoon in a habit.", face: `
-    <path d="M77 50l4-11 9 6zM123 50l-4-11-9 6z" stroke="#000" stroke-width="2"/>
-    <path d="M73 66q12-14 24 2 0 14-12 16-10-2-12-18zM127 66q-12-14-24 2 0 14 12 16 10-2 12-18z"/>
-    ${eye(88, 70, 1, 0, 5.5)}${eye(112, 70, -1, 0, 5.5)}
-    <path d="M94 86h12l-6 7z"/>${line("M100 93v4q-5 4-9 1M100 97q5 4 9 1", 2)}
-    ${line("M84 90l-10-2M84 94l-9 3M116 90l10-2M116 94l9 3", 1.5)}` },
-  { line: "You’re an escaped penguin.", face: `
-    <path d="M74 76V66q0-28 26-28t26 28v10q-2 8-6 12 2-26-10-28-8 0-10 8-2-8-10-8-12 2-10 28-4-4-6-12z"/>
-    <circle cx="90" cy="70" r="3.600"/><circle cx="110" cy="70" r="3.600"/>
-    <path d="M89 80q11-7 22 0l-11 13z" fill="#c8102e" stroke="#000" stroke-width="2.500" stroke-linejoin="round"/>` },
-  { line: "You’re a retired pirate.", face: `
-    <path d="M80 49l46 14" stroke="#000" stroke-width="3"/>
-    <path d="M103 59h18v10q-9 11-18 0z"/>${eye(88, 70, 1, 0)}
-    <path d="M77 82q10 6 23 0 13 6 23 0-2 26-23 28-21-2-23-28z"/>
-    <path d="M91 91h18v5H91z" fill="#fff"/><path d="M103 91h5v5h-5z" fill="#c8102e"/>` },
-  { line: "You’re a jewel thief.", face: `
-    <path d="M73 62q14-7 27 0 13-7 27 0 0 19-13 19-9 0-14-9-5 9-14 9-13 0-13-19z"/>
-    ${eye(87, 70, 3, 0, 5.5)}${eye(113, 70, 3, 0, 5.5)}${line("M90 95q12 5 19-5")}
-    <path d="M138 112h22l7 9-18 20-18-20z" fill="#fff" stroke="#000" stroke-width="2.500" stroke-linejoin="round"/>
-    ${line("M131 121h36M143 121l6 19 6-19-6-9z", 1.8)}` },
-];
-
-export const PORTRAITS = Math.min(NUNS.length, IMPOSTORS.length);
-
-export function portrait(impostor, i) {
-  const { line: text, face } = (impostor ? IMPOSTORS : NUNS)[i];
-  const drawing = picture(`<svg class="portrait" viewBox="20 0 160 150" aria-hidden="true">
+// The front of the big card: a normal nun, or the one with the mustache from the
+// title screen. There are only these two, so nobody looks for a meaning in them.
+export function portrait(impostor) {
+  return picture(`<svg class="portrait" viewBox="20 0 160 150" aria-hidden="true">
     <path d="M22 150V76a78 74 0 0 1 156 0v74z" fill="#c8102e" stroke="#000" stroke-width="4"/>
     <path d="M100 4v24M42 30l22 20M158 30l-22 20M22 88h24M178 88h-24" stroke="#000" stroke-width="4"/>
-    <path d="M46 150V76a54 58 0 0 1 108 0v74z"/>
-    <path d="M62 118V74a38 45 0 0 1 76 0v44a38 22 0 0 1-76 0z" fill="#fff"/>
-    <path d="M73 70a27 32 0 0 1 54 0v16a27 28 0 0 1-54 0z" fill="#fff" stroke="#000" stroke-width="3"/>
-    ${face}</svg>`);
-  return { drawing, text };
+    <svg x="37" y="16" width="126" height="134" viewBox="4 7 72 76.600">${nun({ disguise: impostor })}</svg>
+  </svg>`);
 }

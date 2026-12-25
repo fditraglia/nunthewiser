@@ -1,10 +1,10 @@
 import * as core from "./core.js";
-import { windows, cardBack, smallBack, portrait, PORTRAITS } from "./art.js";
+import { windows, cardBack, smallBack, portrait } from "./art.js";
 import qrcode from "../vendor/qrcode.mjs";
 
 const app = document.getElementById("app");
 const SAVE = "nunthewiser.game";
-const SECRET_SECONDS = 8;
+const SECRET_SECONDS = 5;
 
 const SHORT = { escaped: "escaped", guessed: "guessed the secret", wrong: "guessed wrong", spoiled: "skipped" };
 const LONG = {
@@ -354,10 +354,7 @@ function secretCard(r, small, onSeen) {
       ? ["You are the", "impostor"]
       : ["The secret is", r.word];
     face.replaceChildren(h("span", {}, lines[0]), h("strong", {}, lines[1]));
-    if (!small) {
-      const { drawing, text } = portrait(r.impostor === mine.player, core.pick(game, r.round, mine.player, PORTRAITS));
-      face.prepend(drawing, h("span", { className: "who" }, text));
-    }
+    if (!small) face.prepend(portrait(r.impostor === mine.player));
     card.classList.add("up");
     card.removeAttribute("aria-label");
     timer = setTimeout(hide, SECRET_SECONDS * 1000);

@@ -76,10 +76,6 @@ export function roundInfo(game, content, round) {
   };
 }
 
-// Which portrait a player's card shows. Only that player's phone uses this.
-export const pick = (game, round, player, n) =>
-  below(stream(game.seed, `portrait:${round}:${player}`), n);
-
 export const timesAround = (players) => (players <= 4 ? 2 : 1);
 
 // ---- Scores ----

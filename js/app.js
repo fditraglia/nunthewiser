@@ -1,15 +1,15 @@
 import * as core from "./core.js";
-import { windows, cardBack, smallBack } from "./art.js";
+import { windows, cardBack, smallBack, portrait, PORTRAITS } from "./art.js";
 import qrcode from "../vendor/qrcode.mjs";
 
 const app = document.getElementById("app");
 const SAVE = "nunthewiser.game";
-const SECRET_SECONDS = 5;
+const SECRET_SECONDS = 8;
 
-const SHORT = { escaped: "escaped", guessed: "guessed the word", wrong: "guessed wrong", spoiled: "skipped" };
+const SHORT = { escaped: "escaped", guessed: "guessed the secret", wrong: "guessed wrong", spoiled: "skipped" };
 const LONG = {
   escaped: "The impostor escaped",
-  guessed: "Caught, but guessed the word",
+  guessed: "Caught, but guessed the secret",
   wrong: "Caught, and guessed wrong",
   spoiled: "Skipped, no points",
 };
@@ -150,29 +150,29 @@ function howTo(back) {
   show("rules",
     h("h1", {}, "How to play"),
     h("p", { className: "lead" }, "You are all nuns, except for one impostor."),
-    h("p", {}, "The nuns know the secret word. The impostor doesn’t."),
+    h("p", {}, "The nuns know the secret. The impostor doesn’t."),
     h("ul", {},
       item(h("strong", {}, "Nuns:"), " find the impostor."),
-      item(h("strong", {}, "Impostor:"), " pass as a nun, and try to work out the secret word.")),
+      item(h("strong", {}, "Impostor:"), " pass as a nun, and try to work out the secret.")),
     h("h2", {}, "Setup"),
     h("p", {}, "Everyone needs a phone. One person taps “Enter the convent” and types in the players’ names. Everyone else scans the QR code with their phone’s camera, then taps their own name."),
     h("h2", {}, "Each round"),
     h("ol", {},
-      item("Look at your card. If you are a nun, it shows the secret word. If not, it says that you are the impostor."),
-      item("Everyone sees the same 16 words. The secret word is one of them."),
-      item("Take turns saying one word related to the secret word. You can’t repeat a clue or use any form of a word on the list."),
+      item("Look at your card. If you are a nun, it shows the secret. If not, it says that you are the impostor."),
+      item("Everyone sees the same list. The secret is one of the 16 things on it."),
+      item("Take turns giving a clue to the secret. A clue is a single word. You can’t repeat a clue or use any form of a word on the list."),
       item("Discuss who the impostor is. On the count of three, everyone points at one person."),
       item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
-      item("If the impostor is caught, they get one guess at the secret word.")),
-    h("p", {}, "Nuns, be careful: if your clue is too obvious, the impostor will guess the word. If it is too vague, the others will think the impostor is you."),
+      item("If the impostor is caught, they get one guess at the secret.")),
+    h("p", {}, "Nuns, be careful: if your clue is too obvious, the impostor will guess the secret. If it is too vague, the others will think the impostor is you."),
     h("h2", {}, "Example"),
-    h("p", {}, "The list is Animals, and the secret word is ", h("em", {}, "penguin"), "."),
+    h("p", {}, "The list is Animals, and the secret is ", h("em", {}, "penguin"), "."),
     h("p", {}, "Ana says “cold”. Ben says “swim”. Cara says “feathers”. Dan says “cute”. Eve says “ice”."),
-    h("p", {}, "“Cute” could be almost any animal, so everyone points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the word and gets 1 point."),
+    h("p", {}, "“Cute” could be almost any animal, so everyone points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the secret and gets 1 point."),
     h("h2", {}, "Points"),
     h("ul", {},
       item("The impostor escapes: 2 points for the impostor."),
-      item("The impostor is caught but guesses the word: 1 point for the impostor."),
+      item("The impostor is caught but guesses the secret: 1 point for the impostor."),
       item("The impostor is caught and guesses wrong: 1 point for each nun.")),
     h("p", {}, "The most points at the end wins."),
     button("Back", back, "main"));
@@ -352,8 +352,12 @@ function secretCard(r, small, onSeen) {
     up = true;
     const lines = r.impostor === mine.player
       ? ["You are the", "impostor"]
-      : ["The word is", r.word];
+      : ["The secret is", r.word];
     face.replaceChildren(h("span", {}, lines[0]), h("strong", {}, lines[1]));
+    if (!small) {
+      const { drawing, text } = portrait(r.impostor === mine.player, core.pick(game, r.round, mine.player, PORTRAITS));
+      face.prepend(drawing, h("span", { className: "who" }, text));
+    }
     card.classList.add("up");
     card.removeAttribute("aria-label");
     timer = setTimeout(hide, SECRET_SECONDS * 1000);
@@ -400,9 +404,9 @@ function verdictScreen() {
 function guessScreen() {
   show("guess",
     bar(),
-    h("h1", {}, "Impostor, what’s the word?"),
+    h("h1", {}, "Impostor, what’s the secret?"),
     wordBoard(info()),
-    button("Reveal the word", () => go("reveal"), "main"));
+    button("Reveal the secret", () => go("reveal"), "main"));
 }
 
 function revealScreen() {
@@ -412,7 +416,7 @@ function revealScreen() {
     bar(),
     h("section", { className: "paper" },
       h("h1", {}, `${sister(r.impostor)} was the impostor!`),
-      h("p", {}, "The word was ", h("strong", {}, r.word), ".")),
+      h("p", {}, "The secret was ", h("strong", {}, r.word))),
     mine.caught
       ? h("div", { className: "stack" },
         h("h2", {}, "Was the guess right?"),
@@ -427,7 +431,7 @@ function helpScreen() {
     h("div", { className: "stack" },
       button("How to play", () => howTo(helpScreen)),
       button("What’s the score?", scoresScreen),
-      button("Someone gave the word away", () => ask(
+      button("Someone gave the secret away", () => ask(
         "Skip this round? Nobody gets any points. Everyone needs to do this on their own phone.",
         ["Skip this round", () => record("spoiled"), "main"],
         ["Cancel"])),

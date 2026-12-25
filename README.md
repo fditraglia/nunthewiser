@@ -2,7 +2,7 @@
 
 There's an impostor hiding in the convent. A party game for 3–8 players, each with a phone.
 
-You are all nuns, except for one impostor. The nuns know the secret word. The impostor doesn't. The full rules are in the game, under "How to play".
+You are all nuns, except for one impostor. The nuns know the secret. The impostor doesn't. The full rules are in the game, under "How to play".
 
 ## How it works
 
@@ -15,13 +15,15 @@ One person enters the players' names and shows a QR code, and everyone else scan
 - Each screen has one instruction and one main button.
 - During a round, show only what players need at that moment and cannot already know. Everything else belongs in "How to play" or behind "Help!".
 - Do not add anything unimportant that looks important.
-- The impostor's phone must look the same as everyone else's, apart from the words on the card. No sound or vibration.
+- The impostor's phone must look the same as everyone else's until you read the card. Every card has a silly portrait in the same layout, so that neither a glance nor a laugh gives the impostor away. No sound or vibration.
 - Black table, white cards, one red. The joke is always the bad disguise, never faith or prayer.
 - No tracking, no accounts, and nothing loaded from other sites.
 
 ## Changing the words
 
 The themes are in `content/themes.json`. Each theme needs 16 different entries, and no entry may appear in two themes.
+
+Call the entry that the nuns know "the secret", not "the word", because many entries are names or titles.
 
 A good entry is one that nearly everyone knows, that suggests at least six different one-word clues, and whose clues also fit a few other entries in the same theme. Avoid entries that are so close to another that no clue separates them, and entries that every natural clue gives away.
 

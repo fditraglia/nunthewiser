@@ -141,8 +141,8 @@ summary::-webkit-details-marker { display: none; }
   padding: 0;
   border: 0;
   border-radius: 14px;
-  width: min(15rem, 72vw, calc((100vh - 17rem) * .714));
-  width: min(15rem, 72vw, calc((100dvh - 17rem) * .714));
+  width: min(17rem, 80vw, calc((100vh - 14.3rem) * .714));
+  width: min(17rem, 80vw, calc((100dvh - 14.3rem) * .714));
   aspect-ratio: 5 / 7;
   margin: auto;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -175,8 +175,11 @@ summary::-webkit-details-marker { display: none; }
   text-align: center;
   font-weight: 500;
 }
+.card:not(.small) .face { gap: .15rem; padding: .5rem .5rem .6rem; }
+.portrait { flex: 1 1 0; min-height: 0; width: 100%; }
+.who { font-size: .9rem; line-height: 1.2; margin: .3rem 0 .35rem; }
 .small .face { gap: 0; padding: 0 .5rem; font-size: .85rem; line-height: 1.2; }
-.face strong { font-size: 2.1rem; line-height: 1; overflow-wrap: anywhere; }
+.face strong { font-size: 1.7rem; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
 .small .face strong { font-size: 1.4rem; line-height: 1.15; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .card .back, .card .face { transition: none; } }
 

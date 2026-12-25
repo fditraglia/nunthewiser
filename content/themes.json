@@ -83,7 +83,7 @@
       "Rock-a-bye Baby",
       "Hey Diddle Diddle",
       "Old King Cole",
-      "Mary's Little Lamb",
+      "Mary’s Little Lamb",
       "Ring Around the Rosie"
     ]
   },
@@ -113,7 +113,7 @@
     "id": "bible-stories",
     "name": "Bible stories",
     "words": [
-      "Noah's Ark",
+      "Noah’s Ark",
       "Adam and Eve",
       "David and Goliath",
       "Jonah and the Whale",
@@ -122,7 +122,7 @@
       "The Tower of Babel",
       "Daniel and the Lions",
       "Samson and Delilah",
-      "Joseph's Coat",
+      "Joseph’s Coat",
       "The Last Supper",
       "The Prodigal Son",
       "The Good Samaritan",
@@ -163,7 +163,7 @@
       "zombie",
       "ghost",
       "witch",
-      "Frankenstein's monster",
+      "Frankenstein’s monster",
       "dragon",
       "troll",
       "headless horseman",
@@ -183,23 +183,23 @@
       "Halloween",
       "Easter",
       "Thanksgiving",
-      "Valentine's Day",
-      "New Year's Eve",
-      "St. Patrick's Day",
+      "Valentine’s Day",
+      "New Year’s Eve",
+      "St. Patrick’s Day",
       "Hanukkah",
       "Diwali",
-      "Mother's Day",
+      "Mother’s Day",
       "Independence Day",
       "Mardi Gras",
       "Eid",
-      "April Fools' Day",
+      "April Fools’ Day",
       "Lunar New Year",
       "Groundhog Day"
     ]
   },
   {
     "id": "in-the-villains-lair",
-    "name": "In the villain's lair",
+    "name": "In the villain’s lair",
     "words": [
       "shark tank",
       "trapdoor",
@@ -413,7 +413,7 @@
       "tornado",
       "humidity",
       "hurricane",
-      "heatwave",
+      "heat wave",
       "drought"
     ]
   },

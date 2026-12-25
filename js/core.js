@@ -67,7 +67,6 @@ export function roundInfo(game, content, round) {
   const theme = content.themes[order[(round - 1) % order.length]];
   const visit = Math.floor((round - 1) / order.length);
   return {
-    round,
     theme: theme.name,
     words: theme.words,
     word: shuffle(stream(seed, `words:${theme.id}`), theme.words)[visit],

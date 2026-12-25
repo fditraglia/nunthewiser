@@ -42,14 +42,12 @@ const button = (label, action, className = "") =>
   h("button", { type: "button", className, onclick: () => { if (performance.now() - shownAt > 350) action(); } }, label);
 
 function show(className, ...nodes) {
-  hideSecret();
-  hideSecret = () => {};
   document.querySelector("dialog")?.remove();
   app.className = className;
   app.replaceChildren(...nodes.filter(Boolean));
   shownAt = performance.now();
   scrollTo(0, 0);
-  const heading = app.querySelector("h1");
+  const heading = app.querySelector("h1, h2");
   if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
 }
 
@@ -139,7 +137,7 @@ function badLink() {
   show("",
     h("h1", {}, "This link does not work"),
     h("p", {}, "Part of it may be missing. Scan the code again, or ask for the link to be sent again."),
-    button("Go to the title screen", () => {
+    button("Continue", () => {
       history.replaceState(null, "", location.pathname + location.search);
       open();
     }));
@@ -155,20 +153,20 @@ function howTo(back) {
       item(h("strong", {}, "Nuns:"), " find the impostor."),
       item(h("strong", {}, "Impostor:"), " pass as a nun, and try to work out the secret.")),
     h("h2", {}, "Setup"),
-    h("p", {}, "Everyone needs a phone. One person taps “Enter the convent” and types in the players’ names. Everyone else scans the QR code with their phone’s camera, then taps their own name."),
+    h("p", {}, "Everyone needs a phone. One person taps “Enter the convent” and types in the players’ names. Everyone else scans the QR code with their phone’s camera, then taps their own name. The phones are not linked, so everyone taps through each round on their own phone."),
     h("h2", {}, "Each round"),
     h("ol", {},
       item("Look at your card. If you are a nun, it shows the secret. If not, it says that you are the impostor."),
       item("Everyone sees the same list. The secret is one of the 16 things on it."),
-      item("Take turns giving a clue to the secret. A clue is a single word. You can’t repeat a clue or use any form of a word on the list."),
+      item("Take turns giving a clue to the secret. A clue is a single word. With 3 or 4 players, go around twice. You can’t repeat a clue or use any form of a word on the list."),
       item("Discuss who the impostor is. On the count of three, everyone points at one person."),
       item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
       item("If the impostor is caught, they get one guess at the secret.")),
     h("p", {}, "Nuns, be careful: if your clue is too obvious, the impostor will guess the secret. If it is too vague, the others will think the impostor is you."),
     h("h2", {}, "Example"),
     h("p", {}, "The list is Animals, and the secret is ", h("em", {}, "penguin"), "."),
-    h("p", {}, "Ana says “cold”. Ben says “swim”. Cara says “feathers”. Dan says “cute”. Eve says “ice”."),
-    h("p", {}, "“Cute” could be almost any animal, so everyone points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the secret and gets 1 point."),
+    h("p", {}, "Ana says “cold.” Ben says “swim.” Cara says “feathers.” Dan says “cute.” Eve says “ice.”"),
+    h("p", {}, "“Cute” could describe almost any animal, so everyone else points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the secret and gets 1 point."),
     h("h2", {}, "Points"),
     h("ul", {},
       item("The impostor escapes: 2 points for the impostor."),
@@ -224,7 +222,7 @@ function setUp(from = null) {
     themeChange();
   }, "link");
   function themeChange() {
-    all.textContent = draft.themes.size < boxes.length ? "Tick all" : "Untick all";
+    all.textContent = draft.themes.size < boxes.length ? "Select all" : "Clear all";
     themeError.textContent = "";
   }
   themeChange();
@@ -241,7 +239,7 @@ function setUp(from = null) {
     }
     if (draft.themes.size === 0) {
       more.open = true;
-      themeError.textContent = "Tick at least one theme.";
+      themeError.textContent = "Choose at least one theme.";
       themeError.scrollIntoView({ block: "center" });
       return;
     }
@@ -291,7 +289,8 @@ function joinScreen() {
     h("h1", {}, "Join the convent"),
     h("p", {}, "Everyone else, scan this with your phone’s camera."),
     code, copy, address,
-    button("Everyone has joined", whichScreen, "main"));
+    button("Everyone has joined", whichScreen, "main"),
+    mine.player === null && button("Change the names", () => setUp(game), "link"));
 }
 
 function whichScreen() {
@@ -338,7 +337,7 @@ const info = () => core.roundInfo(game, content, round());
 // the page only while the card is face up.
 function secretCard(r, small, onSeen) {
   const face = h("span", { className: "face" });
-  const card = h("button", { type: "button", className: small ? "card small" : "card", onclick: () => (up ? hide() : reveal()) },
+  const card = h("button", { type: "button", className: small ? "card small" : "card", onclick: () => { if (performance.now() - shownAt > 350) up ? hide() : reveal(); } },
     h("span", { className: "turn" }, h("span", { className: "back" }, small ? smallBack() : cardBack()), face));
   let up = false, timer;
   function hide() {
@@ -392,7 +391,7 @@ function playScreen() {
 function verdictScreen() {
   show("",
     bar(),
-    h("h1", {}, "Did you catch the impostor?"),
+    h("h1", {}, "Was the impostor caught?"),
     h("div", { className: "stack" },
       button("Yes", () => go("guess", true)),
       button("No", () => go("reveal", false))));
@@ -401,7 +400,7 @@ function verdictScreen() {
 function guessScreen() {
   show("guess",
     bar(),
-    h("h1", {}, "Impostor, what’s the secret?"),
+    h("h1", {}, "Impostor, guess out loud"),
     wordBoard(info()),
     button("Reveal the secret", () => go("reveal"), "main"));
 }
@@ -433,7 +432,7 @@ function helpScreen() {
         ["Skip this round", () => record("spoiled"), "main"],
         ["Cancel"])),
       button("My phone is on the wrong round", () => ask(
-        "If your phone is ahead, tap Back until it matches the others. If it is behind, keep going until it catches up.",
+        "If your phone is ahead, tap Back until it matches the others. If it is behind, keep going, and answer for each round as the others did.",
         ["OK", resume, "main"])),
       button(`I’m not ${sister(mine.player)}`, whichScreen),
       leaveButton()),

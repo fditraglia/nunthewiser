@@ -17,7 +17,7 @@ const chi2 = (counts) => {
   return counts.reduce((s, c) => s + (c - e) ** 2 / e, 0);
 };
 // Upper 0.1% points of chi-square, by degrees of freedom.
-const CRIT = { 2: 13.82, 3: 16.27, 4: 18.47, 5: 20.52, 6: 22.46, 7: 24.32, 15: 37.70, 63: 103.44 };
+const CRIT = { 2: 13.82, 3: 16.27, 4: 18.47, 5: 20.52, 6: 22.46, 7: 24.32, 15: 37.70 };
 
 test("content: 16 different words per theme, no word in two themes", () => {
   const all = [];
@@ -122,12 +122,16 @@ test("names: unusual ones survive the link, bad ones are refused", () => {
   assert.equal(core.nameProblem(["Ana", "Ben", "Cara"]), null);
 });
 
+test("groups of 3 or 4 go around twice, and larger groups once", () => {
+  assert.deepEqual([3, 4, 5, 6, 7, 8].map(core.timesAround), [2, 2, 1, 1, 1, 1]);
+});
+
 test("damaged links are refused", () => {
   const good = core.encodeGame(game(1, 3, 10));
   assert.ok(core.decodeGame(good, 20));
   for (const bad of ["", "#", "hello", good.slice(0, 20), good.replace("r=10", "r=17"), good.replace("r=10", "r=0"),
     good.replace("t=fffff", "t=0"), good.replace("t=fffff", "t=1fffff"), good.replace("Ana", "Ben"),
-    good.replace("Ana", "%E0%A4%A"), good.replace("Ana,", "")]) {
+    good.replace("Ana", "%E0%A4%A"), good.replace("Ana,", ""), `${core.encodeGame(game(1, 8, 10))},Ivy`]) {
     assert.equal(core.decodeGame(bad, 20), null, bad);
   }
 });

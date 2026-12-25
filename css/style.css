@@ -42,7 +42,7 @@ main {
 }
 h1, h2, .lettering, .card strong { font-family: var(--display); }
 h1 { font-size: 2.1rem; line-height: 1.05; font-weight: 650; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
-h1:focus { outline: none; }
+h1:focus, h2:focus { outline: none; }
 h2 { font-size: 1.5rem; line-height: 1.1; font-weight: 650; margin: 0; }
 p, ul, ol { margin: 0; }
 .center { text-align: center; }
@@ -120,7 +120,8 @@ main.title { justify-content: center; gap: 1.4rem; }
 .lead { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 
 /* Set up */
-.name { display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: center; }
+.name { display: flex; gap: .75rem; align-items: center; }
+.name button { flex: none; }
 summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 summary::-webkit-details-marker { display: none; }
 .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
@@ -141,8 +142,8 @@ summary::-webkit-details-marker { display: none; }
   padding: 0;
   border: 0;
   border-radius: 14px;
-  width: min(17rem, 80vw, calc((100vh - 14.3rem) * .714));
-  width: min(17rem, 80vw, calc((100dvh - 14.3rem) * .714));
+  width: max(10rem, min(17rem, 80vw, calc((100vh - 14.3rem) * .714)));
+  width: max(10rem, min(17rem, 80vw, calc((100dvh - 14.3rem) * .714)));
   aspect-ratio: 5 / 7;
   margin: auto;
   user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
@@ -170,8 +171,6 @@ summary::-webkit-details-marker { display: none; }
 .face {
   color: #000;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: .4rem;
-  padding: .75rem;
   text-align: center;
   font-weight: 500;
 }
@@ -179,7 +178,7 @@ summary::-webkit-details-marker { display: none; }
 .portrait { flex: 1 1 0; min-height: 0; width: 100%; margin-bottom: .35rem; }
 .small .face { gap: 0; padding: 0 .5rem; font-size: .85rem; line-height: 1.2; }
 .face strong { font-size: 1.7rem; line-height: 1; text-wrap: balance; overflow-wrap: anywhere; }
-.small .face strong { font-size: 1.4rem; line-height: 1.15; white-space: nowrap; }
+.small .face strong { font-size: min(1.4rem, 7vw); line-height: 1.15; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .card .back, .card .face { transition: none; } }
 
 .play { padding-bottom: 0; gap: .75rem; }
@@ -205,10 +204,10 @@ summary::-webkit-details-marker { display: none; }
 
 /* Scores */
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: .4rem 0; border-bottom: 1px solid #777; font-weight: 400; }
+th, td { text-align: left; padding: .4rem 0; border-bottom: 1px solid #ccc; font-weight: 400; }
 tr:last-child > * { border-bottom: 0; }
 td { text-align: right; font-variant-numeric: tabular-nums; }
-.paper th, .paper td { font-size: 1.2rem; border-color: #ccc; }
+.paper th, .paper td { font-size: 1.2rem; }
 .paper td { font-weight: 700; }
 .past { list-style: none; padding: 0; }
 .past button { width: 100%; text-decoration: none; display: flex; justify-content: space-between; gap: 1rem; }

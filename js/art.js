@@ -61,7 +61,7 @@ export function smallBack() {
     <path d="M28 70V32a28 29 0 0 1 56 0v38z" fill="#fff" stroke="#000" stroke-width="3"/>
     <g transform="translate(30 2) scale(.65)">${nun({ glance: 2 })}</g>
     <rect x="104" width="216" height="64" fill="#000"/>
-    <text x="206" y="42" class="lettering" text-anchor="middle" font-size="31" fill="#fff">Nun the Wiser</text>
+    <text x="206" y="42" class="lettering" text-anchor="middle" font-size="31" fill="#fff">Your card</text>
   </svg>`);
 }
 

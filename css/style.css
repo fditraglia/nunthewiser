@@ -202,6 +202,12 @@ summary::-webkit-details-marker { display: none; }
   .play .bottom { gap: .45rem; padding-top: .3rem; }
 }
 
+/* Who pointed at the impostor */
+.nuns { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin: .35rem 0; }
+.nuns button { padding: .55rem .4rem; }
+.nuns [aria-pressed="true"] { background: var(--paper); color: #000; }
+.nuns [aria-pressed="true"]::before { content: "✓ "; content: "✓ " / ""; }
+
 /* Scores */
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: .4rem 0; border-bottom: 1px solid #ccc; font-weight: 400; }
@@ -211,7 +217,8 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
 .paper td { font-weight: 700; }
 .past { list-style: none; padding: 0; }
 .past button { width: 100%; text-decoration: none; display: flex; justify-content: space-between; gap: 1rem; }
-.past button span:last-child { text-decoration: underline; text-underline-offset: .2em; flex: none; }
+.past .right { display: block; font-size: .9rem; }
+.past button > span:last-child { text-decoration: underline; text-underline-offset: .2em; flex: none; }
 
 dialog {
   width: min(26rem, calc(100% - 2rem));

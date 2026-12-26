@@ -14,11 +14,13 @@ const LONG = {
   spoiled: "Skipped, no points",
 };
 
-const STEPS = ["card", "play", "verdict", "guess", "reveal"];
+const STEPS = ["card", "play", "verdict", "guess", "reveal", "pointed"];
 
 let content;
 let game = null;   // what the link says: the same on every phone
-let mine = null;   // this phone only: { organizer, player, outcomes, step, caught }
+// This phone only: { organizer, player, outcomes, step, result, pointed }. The last
+// two describe the current round. Between the vote and the guess, result is "caught".
+let mine = null;
 let hideSecret = () => {};
 let shownAt = 0;
 
@@ -78,7 +80,7 @@ const save = () => store.set(SAVE, JSON.stringify({ link: core.encodeGame(game),
 
 function begin(newGame, organizer) {
   game = newGame;
-  mine = { organizer, player: null, outcomes: [], step: "card", caught: false };
+  mine = { organizer, player: null, outcomes: [], step: "card", result: null, pointed: [] };
   history.replaceState(null, "", `#${core.encodeGame(game)}`);
   save();
 }
@@ -93,11 +95,17 @@ function restore() {
   let saved;
   try { saved = JSON.parse(store.get(SAVE)); } catch { return false; }
   const old = saved && core.decodeGame(saved.link, content.themes.length);
+  const players = (list) => Array.isArray(list) && list.every((p) => old.names[p] !== undefined);
   if (!old || !Array.isArray(saved.outcomes) || saved.outcomes.length > old.rounds ||
-      !saved.outcomes.every((o) => core.OUTCOMES.includes(o)) ||
+      !saved.outcomes.every((o) => core.OUTCOMES.includes(o?.result) && players(o.pointed)) ||
       !(saved.player === null || old.names[saved.player] !== undefined)) return false;
   game = old;
-  mine = { organizer: !!saved.organizer, player: saved.player, outcomes: saved.outcomes, step: STEPS.includes(saved.step) ? saved.step : "card", caught: !!saved.caught };
+  mine = { organizer: !!saved.organizer, player: saved.player, outcomes: saved.outcomes, step: "card", result: null, pointed: [] };
+  if (STEPS.includes(saved.step) && players(saved.pointed)) {
+    mine.step = saved.step;
+    mine.result = saved.result;
+    mine.pointed = saved.pointed;
+  }
   return true;
 }
 
@@ -116,7 +124,7 @@ function open() {
 function resume() {
   if (mine.player === null) return mine.organizer ? joinScreen() : whichScreen();
   if (finished()) return scoresScreen();
-  return { card: cardScreen, play: playScreen, verdict: verdictScreen, guess: guessScreen, reveal: revealScreen }[mine.step]();
+  return { card: cardScreen, play: playScreen, verdict: verdictScreen, guess: guessScreen, reveal: revealScreen, pointed: pointedScreen }[mine.step]();
 }
 
 // ---- Screens ----
@@ -160,18 +168,18 @@ function howTo(back) {
       item("Everyone sees the same list. The secret is one of the 16 things on it."),
       item("Take turns giving a clue to the secret. A clue is a single word. With 3 or 4 players, go around twice. You can’t repeat a clue or use any form of a word on the list."),
       item("Discuss who the impostor is. On the count of three, everyone points at one person."),
-      item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie, vote again. If it is still a tie, the impostor escapes."),
+      item("The person with the most votes says truthfully whether they are a nun or the impostor. If there is a tie for the most votes, the impostor escapes."),
       item("If the impostor is caught, they get one guess at the secret.")),
     h("p", {}, "Nuns, be careful: if your clue is too obvious, the impostor will guess the secret. If it is too vague, the others will think the impostor is you."),
     h("h2", {}, "Example"),
     h("p", {}, "The list is Animals, and the secret is ", h("em", {}, "penguin"), "."),
     h("p", {}, "Ana says “cold.” Ben says “swim.” Cara says “feathers.” Dan says “cute.” Eve says “ice.”"),
-    h("p", {}, "“Cute” could describe almost any animal, so everyone else points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the secret and gets 1 point."),
+    h("p", {}, "“Cute” could describe almost any animal, so everyone else points at Dan. Dan is the impostor. But a cold animal with feathers that swims must be a penguin, so Dan guesses the secret and gets 1 point. Ana, Ben, Cara and Eve get 1 point each for pointing at Dan."),
     h("h2", {}, "Points"),
     h("ul", {},
+      item("Each nun who pointed at the impostor: 1 point, even if the impostor escapes."),
       item("The impostor escapes: 2 points for the impostor."),
-      item("The impostor is caught but guesses the secret: 1 point for the impostor."),
-      item("The impostor is caught and guesses wrong: 1 point for each nun.")),
+      item("The impostor is caught but guesses the secret: 1 point for the impostor.")),
     h("p", {}, "The most points at the end wins."),
     button("Back", back, "main"));
 }
@@ -303,25 +311,24 @@ function whichScreen() {
 
 // ---- One round, step by step ----
 
-function go(step, caught = mine.caught) {
-  mine.step = step;
-  mine.caught = caught;
+function go(step, changes = {}) {
+  Object.assign(mine, { step }, changes);
   save();
   resume();
 }
 
-function record(outcome) {
-  mine.outcomes.push(outcome);
-  go("card", false);
+function record(result, pointed = []) {
+  mine.outcomes.push({ result, pointed });
+  go("card", { result: null, pointed: [] });
 }
 
 // Undoes one tap. From the start of a round it returns to the end of the one before.
 function goBack() {
   if (mine.step === "card") {
     const last = mine.outcomes.pop();
-    return last === "spoiled" ? go("play") : go("reveal", last !== "escaped");
+    return last.result === "spoiled" ? go("play") : go("pointed", last);
   }
-  go({ play: "card", verdict: "play", guess: "verdict", reveal: mine.caught ? "guess" : "verdict" }[mine.step]);
+  go({ play: "card", verdict: "play", guess: "verdict", reveal: mine.result === "escaped" ? "verdict" : "guess", pointed: "reveal" }[mine.step]);
 }
 
 const canGoBack = () => mine.step !== "card" || mine.outcomes.length > 0;
@@ -393,8 +400,8 @@ function verdictScreen() {
     bar(),
     h("h1", {}, "Was the impostor caught?"),
     h("div", { className: "stack" },
-      button("Yes", () => go("guess", true)),
-      button("No", () => go("reveal", false))));
+      button("Yes", () => go("guess", { result: "caught" })),
+      button("No, or it was a tie", () => go("reveal", { result: "escaped" }))));
 }
 
 function guessScreen() {
@@ -407,18 +414,48 @@ function guessScreen() {
 
 function revealScreen() {
   const r = info();
-  const last = round() === game.rounds;
   show("",
     bar(),
     h("section", { className: "paper" },
       h("h1", {}, `${sister(r.impostor)} was the impostor!`),
       h("p", {}, "The secret was ", h("strong", {}, r.word))),
-    mine.caught
-      ? h("div", { className: "stack" },
+    mine.result === "escaped"
+      ? button("Next", () => go("pointed"), "main")
+      : h("div", { className: "stack" },
         h("h2", {}, "Was the guess right?"),
-        button("Yes", () => record("guessed")),
-        button("No", () => record("wrong")))
-      : button(last ? "See who won" : "Next round", () => record("escaped"), "main"));
+        button("Yes", () => go("pointed", { result: "guessed" })),
+        button("No", () => go("pointed", { result: "wrong" }))));
+}
+
+function pointedScreen() {
+  const label = round() === game.rounds ? "See who won" : "Next round";
+  show("", bar(), whoPointed(info().impostor, mine, label, () => record(mine.result, mine.pointed)));
+}
+
+// Asks which nuns pointed at the impostor, and keeps the answer in outcome.pointed.
+// A caught impostor had votes, so then at least one name is needed to continue.
+function whoPointed(impostor, outcome, label, done) {
+  const escaped = outcome.result === "escaped";
+  const next = button(label, done, "main");
+  const nuns = game.names.map((name, i) => {
+    if (i === impostor) return null;
+    const nun = button(name, () => {
+      outcome.pointed = outcome.pointed.includes(i) ? outcome.pointed.filter((p) => p !== i) : [...outcome.pointed, i].sort((a, b) => a - b);
+      save();
+      update();
+    });
+    const update = () => {
+      nun.setAttribute("aria-pressed", outcome.pointed.includes(i));
+      next.disabled = !escaped && outcome.pointed.length === 0;
+    };
+    update();
+    return nun;
+  });
+  return h("div", { className: "stack" },
+    h("h1", {}, `Who pointed at ${sister(impostor)}?`),
+    h("p", {}, `Tap everyone who did.${escaped ? ` If nobody did, tap “${label}.”` : ""}`),
+    h("div", { className: "nuns" }, nuns.filter(Boolean)),
+    next);
 }
 
 function helpScreen() {
@@ -457,9 +494,13 @@ function scoresScreen() {
   const past = mine.outcomes.map((o, i) => {
     const r = core.roundInfo(game, content, i + 1);
     const change = button("", () => ask(`What happened in round ${i + 1}?`,
-      ...core.OUTCOMES.map((x) => [LONG[x], () => { mine.outcomes[i] = x; save(); scoresScreen(); }]),
+      ...core.OUTCOMES.map((x) => [LONG[x], () => changeResult(i, x)]),
       ["Cancel", null, "link"]), "link");
-    change.append(h("span", {}, `${i + 1}. ${game.names[r.impostor]}, ${r.word}`), h("span", {}, SHORT[o]));
+    const right = o.pointed.length ? `Right: ${inWords(o.pointed.map((p) => game.names[p]))}` : "Nobody was right";
+    change.append(
+      h("span", {}, `${i + 1}. ${game.names[r.impostor]}, ${r.word}`,
+        o.result !== "spoiled" && h("span", { className: "right quiet" }, right)),
+      h("span", {}, SHORT[o.result]));
     return h("li", {}, change);
   });
 
@@ -474,6 +515,17 @@ function scoresScreen() {
     past.length > 0 && h("details", {}, h("summary", {}, "Change a result"), h("ul", { className: "past" }, past)),
     over && button("Back", goBack, "link"),
     over && leaveButton());
+}
+
+// Corrects an earlier round. Nothing changes until the names are saved.
+function changeResult(i, result) {
+  const finish = (outcome) => { mine.outcomes[i] = outcome; save(); scoresScreen(); };
+  if (result === "spoiled") return finish({ result, pointed: [] });
+  const outcome = { result, pointed: mine.outcomes[i].pointed };
+  show("",
+    h("p", { className: "quiet" }, `Round ${i + 1}`),
+    whoPointed(core.roundInfo(game, content, i + 1).impostor, outcome, "Save", () => finish(outcome)),
+    button("Cancel", scoresScreen, "link"));
 }
 
 // ---- Start ----

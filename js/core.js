@@ -79,15 +79,16 @@ export const timesAround = (players) => (players <= 4 ? 2 : 1);
 
 // ---- Scores ----
 
+// outcomes: one { result, pointed } for each round played, where result is one of
+// OUTCOMES and pointed lists the nuns who pointed at the impostor.
 export function scores(game, content, outcomes) {
   const points = game.names.map(() => 0);
-  outcomes.forEach((outcome, i) => {
+  outcomes.forEach(({ result, pointed }, i) => {
+    if (result === "spoiled") return;
     const { impostor } = roundInfo(game, content, i + 1);
-    if (outcome === "escaped") points[impostor] += 2;
-    if (outcome === "guessed") points[impostor] += 1;
-    if (outcome === "wrong") {
-      points.forEach((_, p) => { if (p !== impostor) points[p] += 1; });
-    }
+    if (result === "escaped") points[impostor] += 2;
+    if (result === "guessed") points[impostor] += 1;
+    for (const nun of pointed) points[nun] += 1;
   });
   return points;
 }

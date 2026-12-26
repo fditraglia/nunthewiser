@@ -90,25 +90,18 @@ test("words are spread evenly over their positions in the displayed list", () =>
   assert.ok(chi2(second) < CRIT[15]);
 });
 
-test("scores follow the rules, and correcting an outcome recalculates them", () => {
-  const g = game(1, 4, 4);
+test("scores follow the rules, for every result and every set of nuns who were right", () => {
+  const g = game(1, 4, 2);
   const imp = play(g).map((r) => r.impostor);
-  const expect = (outcomes) => {
-    const p = [0, 0, 0, 0];
-    outcomes.forEach((o, i) => {
-      for (let s = 0; s < 4; s++) {
-        if (o === "escaped" && s === imp[i]) p[s] += 2;
-        if (o === "guessed" && s === imp[i]) p[s] += 1;
-        if (o === "wrong" && s !== imp[i]) p[s] += 1;
-      }
-    });
-    return p;
-  };
-  for (const a of core.OUTCOMES) for (const b of core.OUTCOMES) for (const c of core.OUTCOMES) {
-    const o = [a, b, c];
-    assert.deepEqual(core.scores(g, content, o), expect(o));
+  const forImpostor = { escaped: 2, guessed: 1, wrong: 0, spoiled: 0 };
+  const possible = (i) => core.OUTCOMES.flatMap((result) => Array.from({ length: 16 }, (_, set) =>
+    ({ result, pointed: [0, 1, 2, 3].filter((p) => p !== imp[i] && (set >> p) % 2 === 1) })));
+  const expect = (outcomes) => [0, 1, 2, 3].map((p) => outcomes.reduce((sum, o, i) =>
+    sum + (p === imp[i] ? forImpostor[o.result] : Number(o.result !== "spoiled" && o.pointed.includes(p))), 0));
+  for (const a of possible(0)) for (const b of possible(1)) {
+    assert.deepEqual(core.scores(g, content, [a, b]), expect([a, b]));
   }
-  assert.deepEqual(core.scores(g, content, ["spoiled", "spoiled"]), [0, 0, 0, 0]);
+  assert.deepEqual(core.scores(g, content, []), [0, 0, 0, 0]);
   assert.deepEqual(core.winners([3, 1, 3]), [0, 2]);
   assert.deepEqual(core.winners([0, 0, 0]), []);
 });
